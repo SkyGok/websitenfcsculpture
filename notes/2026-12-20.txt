@@ -1,0 +1,102 @@
+WORK DONE - 20 December 2026
+NFC Sculpture website: cleanup and search engine optimization
+
+Goal for now: a demo site that showcases the products. No sales yet.
+Status: finished on this computer. NOT published and NOT committed to git.
+
+
+HOW TO SEE IT
+-------------
+  npm run build
+  npm run preview        then open http://localhost:4173
+On the first screen, press "Telefonu dokundur" to try the tap simulation.
+
+
+1. CLEANUP - WHAT WAS REMOVED AND WHY
+-------------------------------------
+- 8 customer reviews, "500+ işletme", "4.9", "%300", "10K+ yorum"
+    Why: nothing supports them, and the business has one sale. They damage
+    trust and the Turkish plan flags them as a legal risk.
+- All "Sipariş Ver" buttons, "Güvenli Ödeme", "Hızlı Kargo", delivery times
+    Why: the site is not selling now, and the buttons went nowhere. The footer
+    now says that orders are not being taken.
+- All stock photos, including the smartwatch on the first screen
+    Why: none of them showed your product.
+- Social icons, privacy/terms links, English footer text about a wearable
+    Why: the links led nowhere useful and the text was from another template.
+- Files: Reviews.jsx, Features.jsx, Banner.jsx, App.css, icons.svg, hero.png,
+  react.svg, vite.svg
+    Why: no longer used. They can still be recovered from git.
+
+
+2. THE NEW PAGE - WHAT WAS ADDED AND WHY
+----------------------------------------
+- Tap simulation on the first screen
+    Why: "phone touches sculpture, page opens" is easier to see than to read.
+- 6 drawn designs: Fincan, Makas, Şef Şapkası, Resepsiyon Zili, Diş, Logo
+    Why: there are no product photos in the project. These are drawings made
+    today, each labelled "Konsept", so nobody mistakes them for real products.
+- Comparison rewritten as a table of plain differences between QR and NFC
+    Why: the old one made claims such as "kolay yıpranır" with no evidence.
+- FAQ rewritten
+    Why: it said iPhone 7 and later work automatically. Automatic reading
+    starts with iPhone XS/XR. It also promised links could be changed at any
+    time, which needs a system that does not exist yet. A question about
+    Google's rules on rewarding reviews was added.
+- Simpler design, same dark/purple identity, new icon
+    Why: less decoration puts the attention on the sculptures. The old browser
+    icon was the default one from Vite.
+- Better mobile layout, keyboard use, and reduced-motion support
+    Why: many visitors will be on phones, and the site should work for all.
+
+
+3. SEARCH ENGINE OPTIMIZATION
+-----------------------------
+- The build now writes the full page text into the HTML
+    Why: the page was empty until JavaScript ran, so it was hard to read for
+    search engines and link previews. This was the biggest SEO problem.
+- Language set to Turkish, with a new Turkish title and description
+    Why: the page told Google it was English.
+- One main heading, clear section headings, wording people search for
+    ("NFC heykel", "Google yorum", "QR kart")
+- Canonical address, robots.txt, sitemap.xml
+    Why: they tell Google which address is the real one and what to index.
+- Structured data: organization, website and FAQ
+    Why: helps search engines understand the page. No ratings or products are
+    claimed. It does not guarantee special search results.
+- Sharing image and tags
+    Why: links sent on WhatsApp and social media can show a proper preview.
+- Turkish "page not found" page
+- Font served from the site instead of Google, and no outside images
+    Why: the page now loads with no requests to other companies. This added
+    one package: @fontsource-variable/inter.
+
+
+4. CHECKED
+----------
+- Build and lint: no errors.
+- Opened in a real browser at desktop, tablet and phone widths: no sideways
+  scrolling, no console errors, no outside requests.
+- Tap simulation and mobile menu work. All menu links lead to a section.
+- With JavaScript off, the page text is in the HTML.
+Not tested: a physical phone, Safari, or Google itself.
+
+
+5. STILL TO DO
+--------------
+ 1. FIX HTTPS BEFORE PUBLISHING. https://nfcsculpture.com gives a certificate
+    error, and the new SEO tags point to the https address.
+    GitHub repo > Settings > Pages: if no certificate is being issued, remove
+    the custom domain, add it again, wait, then tick "Enforce HTTPS".
+ 2. Check that the 6 designs are ones you want to show and can print. Edit
+    names and text in src/content.js.
+ 3. Add real photos: put them in public/urunler/ and add
+    photo: '/urunler/name.webp' to the design in src/content.js. The "Konsept"
+    label then disappears.
+ 4. Publish with: npm run deploy
+ 5. After publishing, add the site to Google Search Console and submit
+    https://nfcsculpture.com/sitemap.xml
+ 6. Optional: a contact address. The site has none at the moment.
+
+Later steps (sector pages, short links, prices, ordering) are in
+website-upgrade-steps.txt.

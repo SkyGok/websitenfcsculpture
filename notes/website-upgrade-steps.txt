@@ -1,0 +1,226 @@
+NFC SCULPTURE - WEBSITE UPGRADE STEPS
+Written 20 December 2026
+
+Based on:
+  [EN]   NFC Sculpture Inbound Business Report.pdf
+  [TR]   buyume-satis-plani.pdf (a critique of [EN], with an alternative plan)
+  [SITE] the code in this repo and the live site, checked 20 December 2026
+
+
+DIRECTION
+---------
+The two PDFs disagree. [EN] says sell personal gift sculptures worldwide
+through Etsy. [TR] says sell to local Turkish businesses that want more Google
+reviews. These steps follow [TR]: the site is already written in Turkish for
+that audience, and [EN] says it could not read the site's content.
+
+Both agree on: short links on your own domain, visible prices, a clear way to
+order, real photos, real reviews, and a site that Google can read.
+
+Main message to move towards: not "a sculpture that collects reviews" but
+"more new Google reviews every month".
+
+
+WHAT IS WRONG TODAY [SITE]
+--------------------------
+ 1. https://nfcsculpture.com fails with a certificate error. Only http works.
+ 2. Nobody can order. Every "Sipariş Ver" button links to "#", and there is no
+    phone, WhatsApp, email or form anywhere.
+ 3. Unsupported proof: 8 named reviews with stock avatars and Google badges,
+    "500+ işletme", "4.9", "%300", "10K+ yorum". You have one sale.
+ 4. No product photos. All images are stock, and the main hero image is a
+    smartwatch.
+ 5. No prices.
+ 6. The HTML sent to visitors has an empty body until JavaScript runs.
+ 7. It is a single page. Addresses such as /kafe return 404.
+ 8. The page is marked lang="en", and the title, description and parts of the
+    footer are English, although the content is Turkish.
+ 9. Social icons go to the home pages of X, Instagram, etc., not your accounts.
+
+
+DECIDE OR COLLECT FIRST
+-----------------------
+ [ ] WhatsApp Business number and contact email
+ [ ] Cost and print time per sculpture, then a "...₺'den başlayan" price
+ [ ] City/district and 2-3 sectors to start with (e.g. kafe, berber-kuaför)
+ [ ] First customer: photo, review count before/after, written permission
+ [ ] What link is on the first customer's chip, and can it still be rewritten?
+ [ ] Real social media account addresses
+
+
+==========================================================================
+PHASE 1 - FIX TRUST AND ORDERING (do this before sending anyone to the site)
+==========================================================================
+
+STEP 1. Turn on HTTPS
+ [ ] GitHub repo > Settings > Pages: check the custom domain's DNS status.
+     The domain already points at GitHub's servers, but GitHub has not got a
+     certificate for it.
+ [ ] If no certificate is being issued, remove the custom domain, save, add it
+     again, and wait for the certificate.
+ [ ] Tick "Enforce HTTPS".
+ Done when: https:// opens with a padlock, with and without www, and http://
+ redirects to https://.
+
+STEP 2. Remove claims you cannot prove
+ [ ] Reviews.jsx: delete the 8 reviews, the statistics, and "500+ gerçek
+     işletme yorumu". Take the section off the page (App.jsx) and its
+     "Yorumlar" link off the menu (Navbar.jsx) until you have real ones.
+ [ ] Hero.jsx: delete "500+", "4.9★", "%300" and the "YENİ 2025" badge.
+     Replace with facts: "Uygulama gerekmez", "NFC + yedek QR" (once true),
+     "7-10 iş günü teslimat" (if true).
+ [ ] FAQ.jsx: correct the iPhone answer. It says iPhone 7 and up work
+     automatically. Automatic reading starts with iPhone XS/XR (2018); older
+     models may need the QR code.
+ [ ] FAQ.jsx: it promises the link can be changed at any time. Remove that
+     until Step 8 works, unless you can already do it.
+ Why: [TR] flags invented social proof as an advertising-law risk in Turkey.
+ Confirm the legal side with a lawyer.
+
+STEP 3. Make ordering work
+ [ ] Put the WhatsApp number in one shared file, e.g. src/config.js.
+ [ ] Point every order button to
+     https://wa.me/90XXXXXXXXXX?text=<ready-made Turkish message>
+     Files: Navbar (2), Hero, Comparison, Banner, Reviews (if kept).
+ [ ] Add a fixed WhatsApp button on mobile.
+ [ ] Add a short form: name, business, sector, city, phone, message. GitHub
+     Pages cannot receive forms, so use a form service or the Step 8 backend.
+ [ ] Gallery "Tüm Tasarımları Gör" also goes nowhere: link it or remove it.
+ [ ] Footer: add phone, email and city; use real social links; remove the rest.
+ Done when: a test order from a phone reaches you by WhatsApp and by form.
+
+STEP 4. Show real products
+ [ ] Photograph real sculptures in good light: close-up, on a table or till,
+     and with a phone touching it.
+ [ ] Film a 10-15 second clip: tap > Google review screen opens.
+ [ ] Replace the watch in Hero.jsx first, then all of Gallery.jsx.
+ [ ] Store images in the project as compressed WebP, not linked from Unsplash.
+ [ ] Label demo pieces "örnek tasarım". A small honest gallery is enough.
+
+STEP 5. Show prices
+ [ ] Add a Pricing section and a "Fiyatlar" menu link, with [TR]'s packages:
+       Başlangıç  sector template, logo plate, NFC + backup QR
+       Marka      custom design, 2 revisions (about 2x Başlangıç, an estimate)
+       Zincir     5+ pieces, multi-branch, quantity discount
+ [ ] Show at least "...₺'den başlayan", with a WhatsApp button per package.
+ [ ] Do not sell the panel or a yearly renewal until Step 8 is working.
+
+STEP 6. Rewrite the main text
+ [ ] Headline about the result, e.g. "Her ay daha fazla Google yorumu".
+     Do not print a number until you have pilot data.
+ [ ] Comparison.jsx: compare with ordinary NFC/QR cards too, since those are
+     the real competitors (around 620-700 TL according to [TR]).
+ [ ] Add a Google-policy promise: no gifts for reviews, and no sending only
+     happy customers to Google. Then keep to it.
+ [ ] Do not publish "60 günde artmazsa iade" yet. [TR] says to wait for pilot
+     data before giving that guarantee in writing.
+ [ ] Add a short "Biz kimiz" section: two mechanical engineers, real photos.
+
+STEP 7. Add legal pages (have a professional check them)
+ [ ] KVKK aydınlatma metni, linked beside the form.
+ [ ] Privacy page: what is stored on a tap, and for how long.
+ [ ] Mesafeli satış sözleşmesi and return terms if you take payment online.
+ [ ] Company/tax details as required.
+
+
+==========================================================================
+PHASE 2 - SHORT LINKS AND PANEL (the most important feature in both PDFs)
+==========================================================================
+
+STEP 8. Build nfcsculpture.com/s/<code>
+ How it works: chip/QR > your short link > the tap is counted > redirect to the
+ customer's Google review page. You can change the destination at any time.
+
+ [ ] GitHub Pages cannot do this, because it only serves static files.
+     Suggested setup: move DNS to Cloudflare and run a small Worker on /s/*
+     with a D1 database. The site can stay on GitHub Pages or move too.
+ [ ] Tables:
+       links: code, business, branch, destination, active
+       taps:  code, time, source (nfc or qr)
+ [ ] Use a temporary redirect (302) with caching off, so link changes apply
+     immediately and every tap is counted.
+ [ ] Use random codes, not 1, 2, 3. Give unknown codes a friendly page.
+ [ ] Do not store IP addresses or personal data.
+ [ ] Use a different link for QR (e.g. ?k=qr) to compare NFC and QR.
+ [ ] Panel v1, behind a login, for you only: add a link, change a destination,
+     see taps per day. Customer logins and multi-branch come later.
+ [ ] Back up the database. If this stops, every sold sculpture stops.
+ [ ] Write https:// links to chips only after Step 1 is finished.
+ [ ] Add a backup QR code to every sculpture.
+ Done when: you change a destination in the panel and the same chip opens the
+ new page, with the tap counted, on both an iPhone and an Android phone.
+
+
+==========================================================================
+PHASE 3 - GET FOUND ON GOOGLE
+==========================================================================
+
+STEP 9. Make the pages readable and separate
+ [ ] Pre-render the pages to real HTML at build time. Astro with your current
+     React components is a good fit; a Vite pre-render plugin also works.
+     Do this before Step 10, so the new pages are only built once.
+ [ ] index.html: lang="tr", Turkish title and description, e.g.
+     "NFC Google Yorum Heykeli | NFC Sculpture".
+ [ ] Add a canonical URL, a sharing image (WhatsApp previews use it),
+     sitemap.xml, robots.txt and a Turkish 404 page.
+ [ ] Add structured data for the business and products. No ratings in it
+     unless they are real.
+ [ ] Set up Google Search Console and submit the sitemap.
+ Done when: "View Page Source" shows your Turkish text.
+
+STEP 10. Add sector pages
+ [ ] Start with your 2-3 chosen sectors from:
+     /kafe  /berber-kuafor  /dis-klinigi  /otel
+ [ ] Each page: that sector's problem, 3-5 example designs, price, FAQ, a real
+     case when you have one, and a WhatsApp button naming the sector.
+ [ ] Write each one separately, not the same text with one word changed.
+ [ ] Check for a commercial licence before using any ready-made 3D model.
+
+STEP 11. Add real case studies
+ [ ] Per customer: review count before/after with dates, photo in place,
+     15-second owner video, written permission.
+ [ ] Put the Reviews section back using only these.
+ [ ] Open your own Google İşletme Profili and link it from the site.
+
+STEP 12. Measure
+ [ ] Install privacy-friendly analytics, or GA4 with a consent banner.
+ [ ] Count WhatsApp clicks and form submissions, by page and by source.
+ [ ] Start Google Ads only after ordering and measuring both work. Narrow
+     terms: "nfc google yorum", "google yorum standı", "google yorum arttırma".
+
+
+==========================================================================
+PHASE 4 - CONFIGURATOR (after several real sales)
+==========================================================================
+
+STEP 13. Build the configurator
+ [ ] Sector > template > logo upload > colour > price > order by WhatsApp.
+ [ ] Add a calculator: customers per day x tap rate x 30.
+     Example: 80 x 3% x 30 = about 70 taps a month. Say "dokunma", not
+     "yorum", because not every tap becomes a review.
+ [ ] Offer only templates you can really print. AI images can come later.
+
+STEP 14. Later
+ [ ] Partner page for QR-menu firms, POS dealers and agencies.
+ [ ] Customer logins and branch comparison in the panel.
+ [ ] Gift sculptures as a separate brand or page, after 10+ business customers.
+
+
+CODE CLEANUP (any time)
+-----------------------
+ [ ] Delete Features.jsx. It is unused and describes a smartwatch.
+ [ ] Delete App.css, hero.png, react.svg and vite.svg if still unused.
+ [ ] Translate the remaining English in the footer.
+ [ ] Make gallery items keyboard-accessible (use buttons, not clickable divs).
+ [ ] Replace the template README with how to run and deploy this site.
+
+
+ORDER OF WORK
+-------------
+ Start with Steps 1, 2 and 3: they need no new technology, only your contact
+ details. Then 4-7, then 8, then 9-12. [TR]'s 90-day plan puts ordering,
+ prices, short links and the basic panel in days 1-14, and sector pages, cases
+ and the configurator in days 46-90.
+
+NOTE: [TR] also cites marketing/nfcsculpture-marketing-audit.md. That file is
+not in this repo, so it was not used here.
