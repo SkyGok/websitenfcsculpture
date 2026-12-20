@@ -1,4 +1,4 @@
-import TapDemo from './TapDemo'
+import HeroShowcase from './HeroShowcase'
 
 export default function Hero() {
   return (
@@ -15,7 +15,7 @@ export default function Hero() {
             <a href="#nasil-calisir" className="btn btn-quiet">Nasıl çalışır?</a>
           </div>
         </div>
-        <TapDemo />
+        <HeroShowcase />
       </div>
     </section>
   )

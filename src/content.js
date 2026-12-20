@@ -119,3 +119,20 @@ export const faqs = [
     a: 'Hayır, bu Google kurallarına aykırıdır. Heykel yalnızca yorum sayfasına ulaşmayı kolaylaştırır; yorum yazıp yazmamak ve ne yazılacağı tamamen müşteriye aittir.',
   },
 ]
+
+// Hero showcase: the first thing visitors see. 16:9 images in public/urunler/.
+// visual: true shows the "Görselleştirme" label (not a real product photo).
+export const heroSlides = [
+  {
+    src: '/urunler/hero-dokunma.webp',
+    alt: 'Kafe masasındaki mor fincan biçimli NFC heykele telefon dokunduruluyor, ekranda yıldız puanlama açılıyor',
+    caption: 'Telefon heykele dokunur, yorum sayfası açılır.',
+    visual: true,
+  },
+  {
+    src: '/urunler/hero-anahtarlik.webp',
+    alt: 'Altı NFC heykel yan yana, her birinin önünde aynı tasarımda personel anahtarlığı',
+    caption: 'Altı tasarım ve her birinin personel anahtarlığı.',
+    visual: true,
+  },
+]

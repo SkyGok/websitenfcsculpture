@@ -1,4 +1,5 @@
 import { steps } from '../content'
+import TapDemo from './TapDemo'
 
 export default function HowItWorks() {
   return (
@@ -16,6 +17,9 @@ export default function HowItWorks() {
             </li>
           ))}
         </ol>
+        <div className="how-demo">
+          <TapDemo />
+        </div>
       </div>
     </section>
   )
