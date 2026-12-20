@@ -3,13 +3,14 @@ import Sculpture from './Sculpture'
 
 function Design({ item }) {
   const title = `${item.name}: ${item.sector} için NFC heykel`
+  const tag = !item.photo ? 'Konsept' : item.visual ? 'Görselleştirme' : null
   return (
     <li className="design">
       <div className="design-image">
         {item.photo
-          ? <img src={item.photo} alt={title} width="800" height="800" loading="lazy" />
+          ? <img src={item.photo} alt={item.visual ? `${title}, görselleştirme` : title} width="800" height="800" loading="lazy" />
           : <Sculpture shape={item.shape} title={`${title}, konsept çizim`} />}
-        {!item.photo && <span className="tag">Konsept</span>}
+        {tag && <span className="tag">{tag}</span>}
       </div>
       <p className="design-sector">{item.sector}</p>
       <h3>{item.name}</h3>
@@ -26,7 +27,8 @@ export default function Gallery() {
           <h2>Her mekânın kendi heykeli</h2>
           <p>
             Kafe, berber, restoran, otel ve klinikler için tasarım
-            fikirleri. “Konsept” etiketi olanlar çizimdir, ürün fotoğrafı değildir.
+            fikirleri. “Görselleştirme” etiketli görseller ürünün nasıl
+            görüneceğini gösteren dijital çalışmalardır, ürün fotoğrafı değildir.
           </p>
         </div>
         <ul className="designs">
