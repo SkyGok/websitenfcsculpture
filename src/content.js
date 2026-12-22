@@ -16,7 +16,8 @@ export const navLinks = [
 ]
 
 // Images live in public/urunler/ (800x800 WebP).
-// - photo + visual: true  -> AI/3D visualisation, shown with a "Görselleştirme" label.
+// - photo + visual: true  -> AI/3D visualisation (not a real photo); no corner label,
+//   the section text says the images are representative ("temsili").
 // - photo without visual  -> real product photo, no label.
 // - no photo              -> the drawing from Sculpture.jsx, with a "Konsept" label.
 // The drawings (shape) stay in the code; remove photo to bring one back.
@@ -121,7 +122,7 @@ export const faqs = [
 ]
 
 // Hero showcase: the first thing visitors see. 16:9 images in public/urunler/.
-// visual: true shows the "Görselleştirme" label (not a real product photo).
+// visual: true adds "Temsili görsel." to the caption (not a real product photo).
 export const heroSlides = [
   {
     src: '/urunler/hero-dokunma.webp',

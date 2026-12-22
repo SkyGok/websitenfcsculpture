@@ -65,6 +65,7 @@ h3 { font-size: 1.2rem; font-weight: 700; }
 .showcase-slide figure { position: relative; margin: 0; }
 .showcase-slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .showcase-slide figcaption { padding: 0.9rem 1.25rem; color: var(--muted); font-size: 0.95rem; }
+.showcase-note { opacity: 0.7; font-size: 0.85rem; }
 .showcase-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem; }
 .showcase-arrow { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; color: var(--text); font-size: 1.1rem; cursor: pointer; transition: border-color 0.2s, opacity 0.2s; }
 .showcase-arrow:hover:not(:disabled) { border-color: var(--accent-soft); }

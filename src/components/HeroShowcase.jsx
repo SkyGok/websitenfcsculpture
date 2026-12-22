@@ -33,8 +33,10 @@ export default function HeroShowcase() {
                 loading={i === 0 ? 'eager' : 'lazy'}
                 fetchPriority={i === 0 ? 'high' : undefined}
               />
-              {slide.visual && <span className="tag">Görselleştirme</span>}
-              <figcaption>{slide.caption}</figcaption>
+              <figcaption>
+                {slide.caption}
+                {slide.visual && <span className="showcase-note"> Temsili görsel.</span>}
+              </figcaption>
             </figure>
           </li>
         ))}

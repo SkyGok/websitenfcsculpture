@@ -6,12 +6,12 @@ En yeni kayıt en üstte. Saatler Türkiye saati (UTC+3).
 ## 2026-12-20
 
 ### Hero: kaydırılabilir ürün vitrini, demo "Nasıl çalışır"a taşındı
-- Ne: Sayfanın en üstünde, başlığın yanında 2 görselli kaydırılabilir vitrin (`HeroShowcase.jsx`): 1) telefonun heykele dokunduğu sahne, 2) 6 heykel + personel anahtarlıkları. Ok tuşları, noktalar, mobilde parmakla kaydırma. Otomatik geçiş yok. Görseller "Görselleştirme" etiketli; metinleri `content.js` → `heroSlides`.
+- Ne: Sayfanın en üstünde, başlığın yanında 2 görselli kaydırılabilir vitrin (`HeroShowcase.jsx`): 1) telefonun heykele dokunduğu sahne, 2) 6 heykel + personel anahtarlıkları. Ok tuşları, noktalar, mobilde parmakla kaydırma. Otomatik geçiş yok. Köşe etiketi yok, altyazıda "Temsili görsel." notu var; metinleri `content.js` → `heroSlides`.
 - "Telefonu dokundur" demosu silinmedi, "Nasıl çalışır?" bölümünün altına taşındı.
 - Neden: Ziyaretçi ürünü ilk ekranda görsün (Arda'nın isteği).
 
 ### Tasarım görselleri: konsept çizimler yerine yapay zekâ görselleştirmeleri
-- Ne: 6 tasarımın galeri görseli, Gemini ile üretilmiş ürün görselleştirmeleriyle değişti (`public/urunler/*.webp`, 800×800, toplam ~170 KB). Kartlarda "Konsept" yerine "Görselleştirme" etiketi var; bölüm açıklaması buna göre güncellendi.
+- Ne: 6 tasarımın galeri görseli, Gemini ile üretilmiş ürün görselleştirmeleriyle değişti (`public/urunler/*.webp`, 800×800, toplam ~170 KB). Görsellerin köşesinde etiket yok (Arda'nın tercihi); bölüm açıklaması "Görseller temsilidir … ürün fotoğrafı değildir" diyor.
 - Eski çizimler silinmedi: `src/components/Sculpture.jsx` aynen duruyor (hero demosu hâlâ kullanıyor). Bir tasarımda `content.js` içindeki `photo` satırı silinirse çizim geri gelir.
 - Neden: Sitede ürünün gerçeğe yakın hali görünsün. Görseller gerçek ürün fotoğrafı olmadığı için etiketle açıkça belirtildi.
 
