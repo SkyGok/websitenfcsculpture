@@ -11,7 +11,7 @@ En yeni kayıt en üstte. Saatler Türkiye saati (UTC+3).
 - Neden: Ziyaretçi ürünü ilk ekranda görsün (Arda'nın isteği).
 
 ### Tasarım görselleri: konsept çizimler yerine yapay zekâ görselleştirmeleri
-- Ne: 6 tasarımın galeri görseli, Gemini ile üretilmiş ürün görselleştirmeleriyle değişti (`public/urunler/*.webp`, 800×800, toplam ~170 KB). Görsellerin köşesinde etiket yok (Arda'nın tercihi); bölüm açıklaması "Görseller temsilidir … ürün fotoğrafı değildir" diyor.
+- Ne: 6 tasarımın galeri görseli, Gemini ile üretilmiş ürün görselleştirmeleriyle değişti (`public/urunler/*.webp`, 800×800, toplam ~170 KB). Görsellerin köşesinde etiket yok (Arda'nın tercihi); bölüm açıklamasında "Görseller temsilidir." yazıyor.
 - Eski çizimler silinmedi: `src/components/Sculpture.jsx` aynen duruyor (hero demosu hâlâ kullanıyor). Bir tasarımda `content.js` içindeki `photo` satırı silinirse çizim geri gelir.
 - Neden: Sitede ürünün gerçeğe yakın hali görünsün. Görseller gerçek ürün fotoğrafı olmadığı için etiketle açıkça belirtildi.
 

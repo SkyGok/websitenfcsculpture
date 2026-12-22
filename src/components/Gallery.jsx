@@ -27,8 +27,7 @@ export default function Gallery() {
           <h2>Her mekânın kendi heykeli</h2>
           <p>
             Kafe, berber, restoran, otel ve klinikler için tasarım
-            fikirleri. Görseller temsilidir: ürünün nasıl görüneceğini
-            gösterir, ürün fotoğrafı değildir.
+            fikirleri. Görseller temsilidir.
           </p>
         </div>
         <ul className="designs">
