@@ -3,6 +3,11 @@
 Siteyle ilgili her değişiklik buraya yazılır: tarih, kim, ne, neden, nerede (commit/PR).
 En yeni kayıt en üstte. Saatler Türkiye saati (UTC+3).
 
+## 2026-12-23
+
+### Hero açıklama metni değişti (Arda)
+- Başlığın altındaki paragraf: "İşletmenizin konseptine özel, 3D yazıcıyla ürettiğimiz NFC heykeller. Kasada ya da masada dekor gibi durur; müşteriniz telefonunu dokundurunca Google yorum sayfanız, menünüz veya dilediğiniz sayfa açılır." Başlık aynı kaldı.
+
 ## 2026-12-20
 
 ### Hero: kaydırılabilir ürün vitrini, demo "Nasıl çalışır"a taşındı
