@@ -212,25 +212,24 @@ export const places = [
   },
 ]
 
-// A real sculpture at a customer's, shown with their permission.
-export const productPhoto = {
-  src: '/urunler/yorum-kafe.webp',
-  width: 740,
-  height: 1194,
-  title: 'Gerçek ürünümüz, müşterimizin tezgâhında',
-  product: 'Özel sipariş, roket heykel',
-  alt: 'Kafe tezgâhında siyah beyaz damalı roket heykel, önünde NFC tabanı ve bilgi kartı',
-}
-
 // What businesses say, laid out like a Google review. For a real one, copy the review
 // as it stands on Google and put its link in url:
 //   { name: '…', business: '…', product: '…', stars: 5, date: '2026-12-09', text: '…', url: 'https://maps.app.goo.gl/…' }
 // The page sorts them, newest first, and writes the date as Google does ("2 hafta önce").
-// If the owner of the place in productPhoto writes one, add it here with photo: productPhoto
-// and it takes over that card.
+// photo is optional; the one with a photo gets the wide card, so keep it to one.
+// toldUs: true -> a customer said it to us, not on Google. The page says so. date is optional.
 // sample: true -> written by us to show the layout; the names are made up. The page labels it "Örnek" and
-// says it is not a real review. The build stops at a review that has neither sample nor url.
+// says it is not a real review. The build stops at a review that has none of sample, toldUs and url.
 export const reviews = [
+  {
+    toldUs: true,
+    name: 'Kafe sahibi',
+    business: 'Müşterimiz',
+    product: 'Özel sipariş, roket heykel',
+    stars: 5,
+    text: 'Çok memnunuz. Müşteriler kasada ödeme yaparken heykeli fark edip ne olduğunu soruyor. Sohbet ederken çoğu yorum da bırakıyor.',
+    photo: { src: '/urunler/yorum-kafe.webp', width: 740, height: 1194, alt: 'Kafe tezgâhında siyah beyaz damalı roket heykel, önünde NFC tabanı ve bilgi kartı' },
+  },
   { sample: true, name: 'Elif Karaca', business: 'Mor Tarak Kuaför', product: 'Logo Heykeli, orta boy', stars: 5, date: '2026-12-19', text: 'Renkleri salona göre seçtik. Kasanın yanında dekor gibi duruyor.' },
   { sample: true, name: 'Murat Şahin', business: 'Sakin Makas Berber', product: 'Makas, orta boy', stars: 5, date: '2026-12-01', text: 'Müşteri aynanın önünde görüp ne olduğunu soruyor, telefonunu yaklaştırınca anlıyor.' },
   { sample: true, name: 'Zeynep Aydın', business: 'Asmaaltı Sofrası, restoran', product: 'Şef Şapkası, küçük boy', stars: 5, date: '2026-11-20', text: 'Hesapla birlikte masaya bırakıyoruz. Anlatmamıza gerek kalmıyor.' },

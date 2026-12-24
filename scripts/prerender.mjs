@@ -5,11 +5,11 @@ import { readFile, rm, writeFile } from 'node:fs/promises'
 
 import { reviews } from '../src/content.js'
 
-// A review is either labelled as a sample or links to the real one.
-const unlabelled = reviews.filter(r => !r.sample && !r.url)
+// A review is labelled as a sample, was told to us by the customer, or links to the real one.
+const unlabelled = reviews.filter(r => !r.sample && !r.toldUs && !r.url)
 if (unlabelled.length) {
   await rm(new URL('../dist/', import.meta.url), { recursive: true, force: true })
-  throw new Error(`Not ready to publish. In src/content.js, give these reviews a url, or sample: true if they are made up: ${unlabelled.map(r => r.name).join(', ')}`)
+  throw new Error(`Not ready to publish. In src/content.js, give these reviews a url, toldUs: true if the customer said it to us, or sample: true if they are made up: ${unlabelled.map(r => r.name).join(', ')}`)
 }
 
 const ssrDir = new URL('../dist-ssr/', import.meta.url)
