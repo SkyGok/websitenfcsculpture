@@ -216,7 +216,7 @@ export function createScene(container) {
       }
 
       // Bigger sizes fill more of the view, though not in full proportion.
-      const nextFill = Math.min(1, 0.9 * (heightOf(design) / 12) ** 0.25)
+      const nextFill = Math.min(1, 0.9 * (heightOf(design) / 15) ** 0.3)
       if (nextFill !== fill) {
         fill = nextFill
         place(direction())

@@ -26,15 +26,16 @@ export const reliefs = [
 ]
 
 // Sizes go by the total height, in cm; the base follows from the model. Each is
-// meant for a spot in the venue, and the largest is a hand span. At the largest
-// custom size the widest base is about 25 cm, close to the limit of a common
-// 25.6 cm print volume.
+// meant for a spot in the venue, and the largest is a hand span.
 export const sizes = [
-  { id: 'kucuk', name: 'Küçük', spot: 'masa üstü', height: 8 },
-  { id: 'orta', name: 'Orta', spot: 'kasa yanı', height: 12 },
-  { id: 'buyuk', name: 'Büyük', spot: 'resepsiyon, vitrin', height: 20 },
+  { id: 'kucuk', name: 'Küçük', spot: 'masa üstü', height: 9 },
+  { id: 'orta', name: 'Orta', spot: 'kasa yanı', height: 15 },
+  { id: 'buyuk', name: 'Büyük', spot: 'resepsiyon, vitrin', height: 21 },
 ]
-export const CUSTOM_SIZE = { min: 7, max: 23 }
+export const CUSTOM_SIZE = { min: 7, max: 30 }
+// Taller than this may not fit a common 25.6 cm print volume in one piece.
+// TODO: set it to the height our own printer can reach.
+export const ONE_PIECE_MAX = 25
 
 const clampSize = value => Math.min(CUSTOM_SIZE.max, Math.max(CUSTOM_SIZE.min, +value || CUSTOM_SIZE.min))
 export const heightOf = design =>
@@ -52,7 +53,7 @@ export const measures = design =>
 export const models = [
   { id: 'fincan', shape: 'cup', name: 'Fincan', sector: 'Kafe', main: 'Fincan', detail: 'Buhar', proportion: 1.2, colors: { main: 'mor', detail: 'beyaz' } },
   { id: 'makas', shape: 'scissors', name: 'Makas', sector: 'Berber ve kuaför', main: 'Sap', detail: 'Bıçak', proportion: 1.23, colors: { main: 'mavi', detail: 'beyaz' } },
-  { id: 'dis', shape: 'tooth', name: 'Diş', sector: 'Diş kliniği', main: 'Diş', detail: 'Halka', proportion: 0.93, colors: { main: 'beyaz', detail: 'mor' } },
+  { id: 'dis', shape: 'tooth', name: 'Diş', sector: 'Diş kliniği', main: 'Diş', detail: 'Halka', proportion: 1.08, colors: { main: 'beyaz', detail: 'mor' } },
 ]
 
 export const targets = [
@@ -74,7 +75,7 @@ export const initialDesign = {
   nameRelief: 'kabartma',
   logoRelief: 'kabartma',
   size: 'orta',
-  customSize: 15,
+  customSize: 18,
   target: 'google',
   link: '',
   count: 1,

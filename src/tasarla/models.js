@@ -238,7 +238,7 @@ function meshFrom(distance, min, max, step) {
 }
 
 function tooth() {
-  const scale = 1.2
+  const scale = 1.45
   // Walk from the front towards the tooth until the surface is reached
   const depthAt = (x, y) => {
     let z = 30
@@ -249,13 +249,13 @@ function tooth() {
     }
     return z * scale
   }
-  const geometry = meshFrom(toothDistance, [-30, -5, -26], [30, 66, 26], 1.2).scale(scale, scale, scale)
+  const geometry = meshFrom(toothDistance, [-30, -5, -26], [30, 66, 26], 1).scale(scale, scale, scale)
   return {
     parts: [
       { geometry, role: 'main', carrier: true },
-      { geometry: new TorusGeometry(32, 1.5, 20, 128).rotateX(Math.PI / 2), role: 'detail' },
+      { geometry: new TorusGeometry(33, 1.5, 20, 128).rotateX(Math.PI / 2), role: 'detail' },
     ],
-    logo: { y: 49, size: 22, depthAt },
+    logo: { y: 59, size: 26, depthAt },
   }
 }
 

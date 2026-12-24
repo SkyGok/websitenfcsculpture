@@ -3,7 +3,7 @@ import Logo from '../components/Logo'
 import Sculpture, { SculptureDefs } from '../components/Sculpture'
 import { BASE, capHeight, loadLogo } from './art'
 import {
-  colorOf, CUSTOM_SIZE, diameterOf, initialDesign, measures, models, NAME_MAX, palette, quoteMessage, reliefs, sizes, targets,
+  colorOf, CUSTOM_SIZE, diameterOf, heightOf, initialDesign, measures, models, NAME_MAX, ONE_PIECE_MAX, palette, quoteMessage, reliefs, sizes, targets,
   WHATSAPP_NUMBER, whatsappUrl,
 } from './options'
 import Stage from './Stage'
@@ -180,6 +180,7 @@ export default function Designer() {
             )}
             <p id="boyut-not" className={badSize ? 'hint warn' : 'hint'} role="status">
               {badSize ? `${CUSTOM_SIZE.min} ile ${CUSTOM_SIZE.max} cm arasında bir yükseklik girin.` : `Ölçüler: ${measures(design)}.`}
+              {!badSize && heightOf(design) > ONE_PIECE_MAX && ' Bu boyda heykel parçalar hâlinde üretilebilir, teklifte netleştiririz.'}
             </p>
           </section>
 
