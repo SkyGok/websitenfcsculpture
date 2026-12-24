@@ -94,6 +94,23 @@ export function drawLogo(image, oneColor) {
   return el
 }
 
+// The picture's opacity as a height map, softened so that edges get a small slope.
+export function heightMap(el, width) {
+  const height = Math.round(width * el.height / el.width)
+  const [, ctx] = canvas(width, height)
+  ctx.imageSmoothingQuality = 'high'
+  ctx.drawImage(el, 0, 0, width, height)
+  const pixels = ctx.getImageData(0, 0, width, height).data
+  let data = new Uint8Array(width * height)
+  for (let i = 0; i < data.length; i++) data[i] = pixels[i * 4 + 3]
+  for (const step of [1, width]) {
+    const soft = new Uint8Array(data.length)
+    for (let i = step; i < data.length - step; i++) soft[i] = (data[i - step] + 2 * data[i] + data[i + step]) / 4
+    data = soft
+  }
+  return { data, width, height }
+}
+
 export function loadLogo(file) {
   return new Promise((resolve, reject) => {
     const image = new Image()

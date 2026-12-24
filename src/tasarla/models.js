@@ -2,9 +2,11 @@
 // follow. Units are millimetres, y is up, and y = 0 is the top of the base.
 //
 // Each entry returns:
-//   parts: [{ geometry, role }]  role is 'main', 'detail' or 'dark' (not a choice)
-//   logo:  where the logo goes. { target, at, size } wraps it onto a surface;
-//          { badge: { radius, at } } adds a round plate for it.
+//   parts: [{ geometry, role }]  role is 'main', 'detail' or 'dark' (not a choice);
+//          the part that carries the logo also has `carrier: true`
+//   logo:  { y, size, depthAt } where the logo goes: a square centred on x = 0, and
+//          depthAt(x, y) = z of the front surface there. `badge: true` means the
+//          carrier is a plate that is only there with a logo.
 //
 // To use a real printable model instead, export its parts as GLB, load them with
 // GLTFLoader and return the geometries here in the same form.
@@ -68,7 +70,12 @@ function cup() {
   const outerSmooth = new CatmullRomCurve3(outer.map(([x, y]) => new Vector3(x, y, 0)))
     .getPoints(48).map(p => [p.x, p.y])
   const rim = [[31.8, 46.2], [31, 46.9], [30, 46.9], [29.2, 46.2], [28.9, 45]]
-  const body = lathe([[0, 0], ...outerSmooth, ...rim, [28.4, 40], [0, 40]])
+  const radiusAt = y => {
+    const i = Math.max(1, outerSmooth.findIndex(p => p[1] >= y))
+    const [[r0, y0], [r1, y1]] = [outerSmooth[i - 1], outerSmooth[i]]
+    return r0 + (r1 - r0) * (y - y0) / (y1 - y0)
+  }
+  const body = lathe([[0, 0], ...outerSmooth, ...rim, [28.4, 40], [0, 40]], 192)
   const handle = sweep(
     new CatmullRomCurve3([[28, 36], [38, 39.5], [47, 34], [47, 24], [39, 14.5], [25, 12]].map(([x, y]) => new Vector3(x, y, 0))),
     () => [2.9, 4],
@@ -82,13 +89,13 @@ function cup() {
   )
   return {
     parts: [
-      { geometry: body, role: 'main' },
+      { geometry: body, role: 'main', carrier: true },
       { geometry: handle, role: 'main' },
       { geometry: new CylinderGeometry(28.6, 28.6, 1, 96).translate(0, 41.5, 0), role: 'dark' },
       { geometry: steam([[-3, 35], [-13, 51], [-12, 63], [-4, 74], [-3, 85], [-9, 97]]), role: 'detail' },
       { geometry: steam([[11, 35], [4, 49], [8, 60], [15, 68], [15, 76], [10, 84]]), role: 'detail' },
     ],
-    logo: { target: lathe(outerSmooth, 128), at: [0, 27, 29], size: 27 },
+    logo: { y: 27, size: 27, depthAt: (x, y) => Math.sqrt(radiusAt(y) ** 2 - x * x) },
   }
 }
 
@@ -130,7 +137,12 @@ function scissors() {
     })
   }
   parts.push({ geometry: new CylinderGeometry(4, 4, 12, 40).rotateX(Math.PI / 2).translate(0, pivot, 0), role: 'main' })
-  return { parts, logo: { badge: { radius: 13, at: [0, pivot, 7] } } }
+  parts.push({
+    geometry: new CylinderGeometry(13, 13, 4, 96).rotateX(Math.PI / 2).translate(0, pivot, 6.5),
+    role: 'main',
+    carrier: true,
+  })
+  return { parts, logo: { badge: true, y: pivot, size: 17.6, depthAt: () => 8.5 } }
 }
 
 // The tooth is a smooth blend of simple solids, turned into a mesh once.
@@ -226,13 +238,24 @@ function meshFrom(distance, min, max, step) {
 }
 
 function tooth() {
-  const geometry = meshFrom(toothDistance, [-30, -5, -26], [30, 66, 26], 1.2).scale(1.2, 1.2, 1.2)
+  const scale = 1.2
+  // Walk from the front towards the tooth until the surface is reached
+  const depthAt = (x, y) => {
+    let z = 30
+    for (let i = 0; i < 60; i++) {
+      const d = toothDistance(x / scale, y / scale, z)
+      if (Math.abs(d) < 0.002 || z < 0) break
+      z -= d * 0.8
+    }
+    return z * scale
+  }
+  const geometry = meshFrom(toothDistance, [-30, -5, -26], [30, 66, 26], 1.2).scale(scale, scale, scale)
   return {
     parts: [
-      { geometry, role: 'main' },
+      { geometry, role: 'main', carrier: true },
       { geometry: new TorusGeometry(32, 1.5, 20, 128).rotateX(Math.PI / 2), role: 'detail' },
     ],
-    logo: { target: geometry, at: [0, 49, 21], size: 22 },
+    logo: { y: 49, size: 22, depthAt },
   }
 }
 

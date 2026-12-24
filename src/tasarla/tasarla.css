@@ -55,6 +55,10 @@
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .chip { position: relative; cursor: pointer; }
 .chip span { display: grid; place-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid #494970; border-radius: 0.7rem; }
+.chip small { color: var(--muted); font-size: 0.82rem; }
+.chip span { grid-auto-flow: column; gap: 0.4rem; }
+.chip :checked + span small { color: #e6dcff; }
+.relief { margin-top: 0.6rem; }
 .chip :checked + span { border-color: var(--accent); background: var(--accent); color: #fff; }
 
 .quote .actions { margin-top: 1.25rem; }

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import Logo from '../components/Logo'
 import Sculpture, { SculptureDefs } from '../components/Sculpture'
-import { capHeight, loadLogo } from './art'
+import { BASE, capHeight, loadLogo } from './art'
 import {
-  colorOf, initialDesign, models, NAME_MAX, palette, quoteMessage, targets, WHATSAPP_NUMBER, whatsappUrl,
+  colorOf, CUSTOM_SIZE, diameterOf, initialDesign, measures, models, NAME_MAX, palette, quoteMessage, reliefs, sizes, targets,
+  WHATSAPP_NUMBER, whatsappUrl,
 } from './options'
 import Stage from './Stage'
 
@@ -17,6 +18,8 @@ function savedDesign() {
     const d = { ...initialDesign, ...JSON.parse(localStorage.getItem(SAVED)) }
     const valid = models.some(m => m.id === d.model) && targets.some(t => t.id === d.target)
       && models.every(m => colorOf(d.colors[m.id]?.main) && colorOf(d.colors[m.id]?.detail))
+      && [d.nameRelief, d.logoRelief].every(id => reliefs.some(r => r.id === id))
+      && (d.size === 'ozel' || sizes.some(s => s.id === d.size))
       && colorOf(d.base) && colorOf(d.text) && typeof d.name === 'string' && typeof d.link === 'string'
     return valid ? d : initialDesign
   } catch {
@@ -34,6 +37,22 @@ function Colors({ label, value, onChange }) {
             <input type="radio" name={`renk-${label}`} checked={value === c.id} onChange={() => onChange(c.id)} />
             <i style={{ background: c.hex }} />
             <span className="sr-only">{c.name}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+function Relief({ label, value, onChange }) {
+  return (
+    <fieldset className="relief">
+      <legend className="sr-only">{label}</legend>
+      <div className="chips">
+        {reliefs.map(r => (
+          <label key={r.id} className="chip">
+            <input type="radio" name={label} checked={value === r.id} onChange={() => onChange(r.id)} />
+            <span>{r.name} <small>{r.hint}</small></span>
           </label>
         ))}
       </div>
@@ -62,7 +81,8 @@ export default function Designer() {
   const setColor = (part, id) => set({ colors: { ...design.colors, [model.id]: { ...colors, [part]: id } } })
 
   const name = design.name.trim()
-  const tooSmall = name && capHeight(name) < SMALLEST_LETTER
+  const tooSmall = name && capHeight(name) * diameterOf(design) * 10 / (2 * BASE.radius) < SMALLEST_LETTER
+  const badSize = design.size === 'ozel' && !(design.customSize >= CUSTOM_SIZE.min && design.customSize <= CUSTOM_SIZE.max)
   const hidden = name && design.text === design.base
   const message = quoteMessage(design, !!logo.image)
 
@@ -138,6 +158,32 @@ export default function Designer() {
           </section>
 
           <section>
+            <h2>Boyut</h2>
+            <div className="chips">
+              {sizes.map(s => (
+                <label key={s.id} className="chip">
+                  <input type="radio" name="boyut" checked={design.size === s.id} onChange={() => set({ size: s.id })} />
+                  <span>{s.name} <small>{s.spot}</small></span>
+                </label>
+              ))}
+              <label className="chip">
+                <input type="radio" name="boyut" checked={design.size === 'ozel'} onChange={() => set({ size: 'ozel' })} />
+                <span>Özel</span>
+              </label>
+            </div>
+            {design.size === 'ozel' && (
+              <>
+                <label className="field" htmlFor="cap">Taban çapı (cm)</label>
+                <input id="cap" type="number" inputMode="decimal" min={CUSTOM_SIZE.min} max={CUSTOM_SIZE.max} step="0.5"
+                  value={design.customSize} aria-describedby="boyut-not" onChange={e => set({ customSize: e.target.value })} />
+              </>
+            )}
+            <p id="boyut-not" className={badSize ? 'hint warn' : 'hint'} role="status">
+              {badSize ? `${CUSTOM_SIZE.min} ile ${CUSTOM_SIZE.max} cm arasında bir çap girin.` : `Ölçüler: ${measures(design)}.`}
+            </p>
+          </section>
+
+          <section>
             <h2>Renkler</h2>
             <Colors label={model.main} value={colors.main} onChange={id => setColor('main', id)} />
             <Colors label={model.detail} value={colors.detail} onChange={id => setColor('detail', id)} />
@@ -151,10 +197,11 @@ export default function Designer() {
             <input id="isim" type="text" value={design.name} maxLength={NAME_MAX} autoComplete="organization"
               aria-describedby="isim-not" onChange={e => set({ name: e.target.value })} />
             <p id="isim-not" className={tooSmall || hidden ? 'hint warn' : 'hint'} role="status">
-              {tooSmall ? 'Bu uzunlukta harfler çok küçülüyor. Daha kısa bir yazı daha net basılır.'
-                : hidden ? 'Yazı ile taban aynı renkte, yazı okunmaz.'
+              {tooSmall ? 'Bu boyutta harfler çok küçülüyor. Yazıyı kısaltın ya da daha büyük bir boyut seçin.'
+                : hidden ? 'Yazı ile taban aynı renkte, yalnızca gölgesinden okunur.'
                   : `En fazla ${NAME_MAX} karakter. Boş bırakırsanız tabana yazı basılmaz.`}
             </p>
+            {name && <Relief label="Yazı biçimi" value={design.nameRelief} onChange={id => set({ nameRelief: id })} />}
 
             <label className="field" htmlFor="logo">Logo (isteğe bağlı)</label>
             <input ref={fileInput} id="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={pickLogo} />
@@ -165,6 +212,7 @@ export default function Designer() {
                 <button type="button" onClick={removeLogo}>Kaldır</button>
               </div>
             )}
+            {logo.image && <Relief label="Logo biçimi" value={design.logoRelief} onChange={id => set({ logoRelief: id })} />}
             {logo.image && (
               <label className="check">
                 <input type="checkbox" checked={logo.oneColor} onChange={e => setLogo({ ...logo, oneColor: e.target.checked })} />

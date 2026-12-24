@@ -1,36 +1,17 @@
 // The 3D view. It draws only when something changes, so an open page stays idle.
 import {
-  ACESFilmicToneMapping, CanvasTexture, CircleGeometry, CylinderGeometry, DirectionalLight, Euler, Group, Mesh,
+  ACESFilmicToneMapping, CanvasTexture, CircleGeometry, DirectionalLight, Group, Mesh,
   MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry,
   PMREMGenerator, Scene, ShadowMaterial, SRGBColorSpace, Vector3, WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { baseGeometry, builders } from './models'
 import { BASE, drawLogo, drawName, drawNfcMark, NAME_ARC, NAME_BAND } from './art'
-import { colorOf } from './options'
+import { colorOf, diameterOf } from './options'
+import { createPatch, cutOut, plastic } from './relief'
 
-const LAYER = 0.9 // mm between the visible print lines (coarser than a real print)
-
-// Plastic with the fine horizontal lines a 3D printer leaves. The lines fade out
-// where they would be too small to draw cleanly.
-function plastic() {
-  const material = new MeshStandardMaterial({ roughness: 0.56 })
-  material.onBeforeCompile = shader => {
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying float vPrintY;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPrintY = (modelMatrix * vec4(position, 1.0)).y;')
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vPrintY;')
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        float line = vPrintY * ${(2 * Math.PI / LAYER).toFixed(4)};
-        float fade = 1.0 - smoothstep(0.8, 2.4, fwidth(line));
-        vec3 up = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
-        normal = normalize(normal + up * cos(line) * 0.1 * fade * (1.0 - abs(dot(normal, up))));`)
-  }
-  return material
-}
+const RELIEF = 1.5 // mm the name and logo stand out or go in, whatever the size
 
 function texture(el) {
   const t = new CanvasTexture(el)
@@ -76,8 +57,11 @@ export function createScene(container) {
   floor.receiveShadow = true
   scene.add(floor)
 
+  // Every material that shows a colour the customer picks, by part
+  const painted = { main: [plastic()], detail: [plastic()], base: [] }
   const materials = {
-    main: plastic(), detail: plastic(), base: plastic(),
+    main: painted.main[0],
+    detail: painted.detail[0],
     dark: new MeshStandardMaterial({ color: '#2a1509', roughness: 0.25 }),
   }
   const solid = (geometry, material) => {
@@ -87,18 +71,21 @@ export function createScene(container) {
     return mesh
   }
 
-  scene.add(solid(baseGeometry(), materials.base))
+  const base = solid(baseGeometry())
+  const cutName = cutOut(base, [
+    BASE.radius * Math.sin(NAME_ARC / 2), BASE.bevel, BASE.height - BASE.bevel, 0,
+  ])
+  const nameplate = createPatch(NAME_ARC * BASE.radius, NAME_BAND, (u, v) => {
+    const angle = (u - 0.5) * NAME_ARC
+    const normal = [Math.sin(angle), 0, Math.cos(angle)]
+    return { at: [normal[0] * BASE.radius, BASE.bevel + v * NAME_BAND, normal[2] * BASE.radius], normal }
+  })
+  painted.base.push(base.material, nameplate.mesh.material)
+  scene.add(base, nameplate.mesh)
   const nfc = new Mesh(new PlaneGeometry(11, 11).rotateX(-Math.PI / 2), sticker(texture(drawNfcMark())))
   nfc.position.set(0, BASE.height + 0.05, 40)
   nfc.receiveShadow = true
   scene.add(nfc)
-
-  const nameplate = new Mesh(
-    new CylinderGeometry(BASE.radius + 0.06, BASE.radius + 0.06, NAME_BAND, 96, 1, true, -NAME_ARC / 2, NAME_ARC),
-    sticker(null),
-  )
-  nameplate.position.y = BASE.height / 2
-  scene.add(nameplate)
 
   // Each sculpture is built the first time it is chosen, then kept.
   const sculptures = {}
@@ -106,27 +93,32 @@ export function createScene(container) {
     if (!sculptures[id]) {
       const { parts, logo } = builders[id]()
       const group = new Group()
-      for (const { geometry, role } of parts) group.add(solid(geometry, materials[role]))
-      const logoGroup = new Group()
-      const logoMaterial = sticker(null)
-      if (logo.badge) {
-        const { radius, at } = logo.badge
-        const plate = solid(new CylinderGeometry(radius, radius, 3, 64).rotateX(Math.PI / 2), materials.main)
-        const face = new Mesh(new PlaneGeometry(radius * 1.36, radius * 1.36), logoMaterial)
-        face.position.z = 1.56
-        logoGroup.add(plate, face)
-        logoGroup.position.set(...at)
-      } else {
-        const { target, at, size } = logo
-        const surface = new Mesh(target)
-        logoGroup.add(new Mesh(
-          new DecalGeometry(surface, new Vector3(...at), new Euler(), new Vector3(size, size, 24)), logoMaterial,
-        ))
+      let carrier
+      for (const part of parts) {
+        const mesh = solid(part.geometry, materials[part.role])
+        if (part.carrier) carrier = mesh
+        group.add(mesh)
       }
-      group.add(logoGroup)
+      const { y: middle, size, depthAt } = logo
+      const cutLogo = cutOut(carrier, [size / 2, middle - size / 2, middle + size / 2, 0])
+      const patch = createPatch(size, size, (u, v) => {
+        const [x, y, e] = [(u - 0.5) * size, middle + (v - 0.5) * size, 0.2]
+        const slope = [
+          (depthAt(x - e, y) - depthAt(x + e, y)) / (2 * e), (depthAt(x, y - e) - depthAt(x, y + e)) / (2 * e), 1,
+        ]
+        const length = Math.hypot(...slope)
+        return { at: [x, y, depthAt(x, y)], normal: slope.map(n => n / length) }
+      })
+      painted.main.push(carrier.material, patch.mesh.material)
+      group.add(patch.mesh)
+      const showLogo = on => {
+        cutLogo(on)
+        patch.mesh.visible = on
+        if (logo.badge) carrier.visible = on
+      }
       group.position.y = BASE.height
       scene.add(group)
-      sculptures[id] = { group, logoGroup, logoMaterial }
+      sculptures[id] = { group, patch, showLogo }
     }
     return sculptures[id]
   }
@@ -141,6 +133,7 @@ export function createScene(container) {
   canvas.style.touchAction = 'pan-y' // sideways turns the sculpture, up and down scrolls the page
 
   let zoom = 1
+  let fill = 0.9
   let turn = 0 // radians still to turn after a button press
   let frame = 0
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -164,7 +157,7 @@ export function createScene(container) {
 
   function place(direction) {
     const half = Math.tan((camera.fov / 2) * Math.PI / 180)
-    const distance = Math.max(76 / half, 62 / (half * camera.aspect)) / zoom
+    const distance = Math.max(76 / half, 62 / (half * camera.aspect)) / (zoom * fill)
     camera.position.copy(controls.target).addScaledVector(direction.normalize(), distance)
     camera.updateProjectionMatrix()
     request()
@@ -181,37 +174,53 @@ export function createScene(container) {
   })
   resize.observe(container)
 
-  const setMap = (material, el) => {
-    material.map?.dispose()
-    material.map = el && texture(el)
-    material.needsUpdate = true
-  }
   let shown = {}
 
   return {
     update(design, logo) {
-      const { main, detail } = design.colors[design.model]
-      materials.main.color.set(colorOf(main).hex)
-      materials.detail.color.set(colorOf(detail).hex)
-      materials.base.color.set(colorOf(design.base).hex)
-      nameplate.material.color.set(colorOf(design.text).hex)
-      nfc.material.color.set(colorOf(design.text).hex)
-
-      const name = design.name.trim()
-      if (name !== shown.name) setMap(nameplate.material, name && drawName(name))
-      nameplate.visible = !!name
-
       const current = sculpture(design.model)
       for (const s of Object.values(sculptures)) s.group.visible = s === current
-      current.logoGroup.visible = !!logo.image
-      if (logo.image && (current.logo?.image !== logo.image || current.logo.oneColor !== logo.oneColor)) {
-        setMap(current.logoMaterial, drawLogo(logo.image, logo.oneColor))
-        current.logo = logo
-      }
-      // One-colour logos take the detail colour, so they need no extra filament.
-      current.logoMaterial.color.set(logo.oneColor ? colorOf(detail).hex : '#fff')
 
-      shown = { name }
+      const { main, detail } = design.colors[design.model]
+      for (const [part, id] of Object.entries({ main, detail, base: design.base })) {
+        for (const material of painted[part]) material.color.set(colorOf(id).hex)
+      }
+      nameplate.ink.set(colorOf(design.text).hex)
+      nfc.material.color.set(colorOf(design.text).hex)
+      // One-colour logos take the detail colour, so they need no extra filament.
+      current.patch.ink.set(logo.oneColor ? colorOf(detail).hex : '#fff')
+
+      // The sculpture keeps its own units, so a bigger one gets a finer relief.
+      const diameter = diameterOf(design)
+      const depth = RELIEF * (2 * BASE.radius) / (diameter * 10)
+      const signed = relief => (relief === 'oyma' ? -depth : depth)
+
+      const name = design.name.trim()
+      const nameDepth = signed(design.nameRelief)
+      if (name && (name !== shown.name || nameDepth !== shown.nameDepth)) {
+        if (name !== shown.name) nameplate.setArt(drawName(name))
+        nameplate.setDepth(nameDepth)
+        shown.name = name
+        shown.nameDepth = nameDepth
+      }
+      nameplate.mesh.visible = !!name
+      cutName(!!name)
+
+      current.showLogo(!!logo.image)
+      if (logo.image) {
+        const logoDepth = signed(design.logoRelief)
+        const changed = current.logo?.image !== logo.image || current.logo.oneColor !== logo.oneColor
+        if (changed) current.patch.setArt(drawLogo(logo.image, logo.oneColor))
+        if (changed || logoDepth !== current.logoDepth) current.patch.setDepth(logoDepth)
+        Object.assign(current, { logo, logoDepth })
+      }
+
+      // Bigger sizes fill more of the view, though not in full proportion.
+      const nextFill = Math.min(1, 0.9 * (diameter / 10) ** 0.45)
+      if (nextFill !== fill) {
+        fill = nextFill
+        place(direction())
+      }
       request()
     },
     turn(angle) {
@@ -230,11 +239,14 @@ export function createScene(container) {
     dispose() {
       cancelAnimationFrame(frame)
       resize.disconnect()
+      nameplate.dispose()
+      for (const s of Object.values(sculptures)) s.patch.dispose()
       controls.dispose()
       scene.traverse(o => {
         o.geometry?.dispose()
         o.material?.map?.dispose()
         o.material?.dispose()
+        o.customDepthMaterial?.dispose()
       })
       environment.dispose()
       renderer.dispose()

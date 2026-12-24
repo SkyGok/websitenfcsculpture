@@ -19,12 +19,40 @@ export const palette = [
 ]
 export const colorOf = id => palette.find(c => c.id === id)
 
+// How the name and the logo stand on the surface.
+export const reliefs = [
+  { id: 'kabartma', name: 'Kabartma', hint: 'yüzeyden çıkıntılı' },
+  { id: 'oyma', name: 'Oyma', hint: 'yüzeye girintili' },
+]
+
+// Sizes go by the diameter of the base, in cm; the height follows from the model.
+// Each is meant for a spot in the venue. The largest custom size is about 25 cm
+// high, close to the limit of a common 25.6 cm print volume.
+export const sizes = [
+  { id: 'kucuk', name: 'Küçük', spot: 'masa üstü', diameter: 7 },
+  { id: 'orta', name: 'Orta', spot: 'kasa yanı', diameter: 10 },
+  { id: 'buyuk', name: 'Büyük', spot: 'resepsiyon, vitrin', diameter: 13 },
+]
+export const CUSTOM_SIZE = { min: 6, max: 20 }
+
+const clampSize = value => Math.min(CUSTOM_SIZE.max, Math.max(CUSTOM_SIZE.min, +value || CUSTOM_SIZE.min))
+export const diameterOf = design =>
+  sizes.find(s => s.id === design.size)?.diameter ?? clampSize(design.customSize)
+
+export const cm = value => value.toLocaleString('tr', { maximumFractionDigits: 1 })
+export function measures(design) {
+  const { proportion } = models.find(m => m.id === design.model)
+  const diameter = diameterOf(design)
+  return `taban ${cm(diameter)} cm, yükseklik yaklaşık ${cm(diameter * proportion)} cm`
+}
+
 // main and detail are the two coloured parts of a sculpture. Their shapes are
-// in models.js under the same id; `shape` is the drawing on the picker button.
+// in models.js under the same id; proportion is the total height divided by the
+// diameter of the base; `shape` is the drawing on the picker button.
 export const models = [
-  { id: 'fincan', shape: 'cup', name: 'Fincan', sector: 'Kafe', main: 'Fincan', detail: 'Buhar', colors: { main: 'mor', detail: 'beyaz' } },
-  { id: 'makas', shape: 'scissors', name: 'Makas', sector: 'Berber ve kuaför', main: 'Sap', detail: 'Bıçak', colors: { main: 'mavi', detail: 'beyaz' } },
-  { id: 'dis', shape: 'tooth', name: 'Diş', sector: 'Diş kliniği', main: 'Diş', detail: 'Halka', colors: { main: 'beyaz', detail: 'mor' } },
+  { id: 'fincan', shape: 'cup', name: 'Fincan', sector: 'Kafe', main: 'Fincan', detail: 'Buhar', proportion: 1.2, colors: { main: 'mor', detail: 'beyaz' } },
+  { id: 'makas', shape: 'scissors', name: 'Makas', sector: 'Berber ve kuaför', main: 'Sap', detail: 'Bıçak', proportion: 1.24, colors: { main: 'mavi', detail: 'beyaz' } },
+  { id: 'dis', shape: 'tooth', name: 'Diş', sector: 'Diş kliniği', main: 'Diş', detail: 'Halka', proportion: 0.93, colors: { main: 'beyaz', detail: 'mor' } },
 ]
 
 export const targets = [
@@ -43,6 +71,10 @@ export const initialDesign = {
   base: 'antrasit',
   text: 'beyaz',
   name: 'İşletme Adı',
+  nameRelief: 'kabartma',
+  logoRelief: 'kabartma',
+  size: 'orta',
+  customSize: 15,
   target: 'google',
   link: '',
   count: 1,
@@ -52,6 +84,8 @@ export function quoteMessage(design, hasLogo) {
   const model = models.find(m => m.id === design.model)
   const target = targets.find(t => t.id === design.target)
   const { main, detail } = design.colors[model.id]
+  const relief = id => reliefs.find(r => r.id === id).name.toLocaleLowerCase('tr')
+  const size = sizes.find(s => s.id === design.size)?.name ?? 'Özel'
   const color = id => colorOf(id).name.toLocaleLowerCase('tr')
   const name = design.name.trim()
   const link = design.link.trim()
@@ -59,9 +93,10 @@ export function quoteMessage(design, hasLogo) {
     'Merhaba, sitenizde bir NFC heykel tasarladım:',
     '',
     `Model: ${model.name} (${model.sector})`,
+    `Boyut: ${size} (${measures(design)})`,
     `Renkler: ${model.main} ${color(main)}, ${model.detail.toLocaleLowerCase('tr')} ${color(detail)}, taban ${color(design.base)}${name ? `, yazı ${color(design.text)}` : ''}`,
-    `Tabandaki yazı: ${name || 'yok'}`,
-    `Logo: ${hasLogo ? 'var, dosyayı bu sohbetten gönderiyorum' : 'yok'}`,
+    `Tabandaki yazı: ${name ? `${name} (${relief(design.nameRelief)})` : 'yok'}`,
+    `Logo: ${hasLogo ? `var (${relief(design.logoRelief)}), dosyayı bu sohbetten gönderiyorum` : 'yok'}`,
     `Dokununca açılacak sayfa: ${target.name}${link ? ` (${link})` : ''}`,
     `Adet: ${design.count || 1}`,
     '',
