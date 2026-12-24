@@ -5,6 +5,12 @@ En yeni kayıt en üstte. Saatler Türkiye saati (UTC+3).
 
 ## 2026-12-24
 
+### Mekân görünümü ve düğmeler
+- Tasarım sayfasındaki mekân görünümü: altı arka plan net, heykel tezgâhın üstünde gölgesi ve ortamın ışığıyla duruyor, en gerçekçi açıyla açılıyor, sonra döndürülebiliyor.
+- Tasarım sayfasına "Ana sayfa" düğmesi eklendi.
+- Ana sayfada "Bunu tasarla" ve "Kendi tasarımımı istiyorum" düğmeleri öne çıkarıldı, tasarım görselleri de tıklanabiliyor.
+- Berber örnek yorumunun sonu değişti.
+
 ### Fotoğraflı kart gerçek müşteri yorumu oldu (Arda)
 - Ne: Kafe sahibinin Arda'ya sözlü söyledikleri, izniyle toparlanıp fotoğraflı karta yazıldı. "Bize ilettiği yorum" diye geçer; 5 yıldız Arda'nın kararı. İsim ve tarih henüz yok. "Örnek" etiketi yalnızca diğer üç kartta.
 - Nerede: `src/content.js` → `reviews`, `toldUs: true`.

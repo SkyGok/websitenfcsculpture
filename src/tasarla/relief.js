@@ -55,7 +55,7 @@ export function plastic({ cut, art } = {}) {
 // Leaves a hole for a patch in the front of a mesh, in the picture and in its shadow.
 // box: half the width, lowest and highest y, and the z it starts from.
 export function cutOut(mesh, [halfWidth, bottom, top, back]) {
-  const overlap = 0.1
+  const overlap = 0.4
   const cut = { uCut: { value: new Vector4(halfWidth - overlap, bottom + overlap, top - overlap, back) }, uCutOn: { value: false } }
   mesh.material = plastic({ cut })
   mesh.customDepthMaterial = new MeshDepthMaterial({ depthPacking: RGBADepthPacking })
