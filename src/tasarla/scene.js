@@ -8,7 +8,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { baseGeometry, builders } from './models'
 import { BASE, drawLogo, drawName, drawNfcMark, NAME_ARC, NAME_BAND } from './art'
-import { colorOf, diameterOf } from './options'
+import { colorOf, diameterOf, heightOf } from './options'
 import { createPatch, cutOut, plastic } from './relief'
 
 const RELIEF = 1.5 // mm the name and logo stand out or go in, whatever the size
@@ -216,7 +216,7 @@ export function createScene(container) {
       }
 
       // Bigger sizes fill more of the view, though not in full proportion.
-      const nextFill = Math.min(1, 0.9 * (diameter / 10) ** 0.45)
+      const nextFill = Math.min(1, 0.9 * (heightOf(design) / 12) ** 0.25)
       if (nextFill !== fill) {
         fill = nextFill
         place(direction())

@@ -25,33 +25,33 @@ export const reliefs = [
   { id: 'oyma', name: 'Oyma', hint: 'yüzeye girintili' },
 ]
 
-// Sizes go by the diameter of the base, in cm; the height follows from the model.
-// Each is meant for a spot in the venue. The largest custom size is about 25 cm
-// high, close to the limit of a common 25.6 cm print volume.
+// Sizes go by the total height, in cm; the base follows from the model. Each is
+// meant for a spot in the venue, and the largest is a hand span. At the largest
+// custom size the widest base is about 25 cm, close to the limit of a common
+// 25.6 cm print volume.
 export const sizes = [
-  { id: 'kucuk', name: 'Küçük', spot: 'masa üstü', diameter: 7 },
-  { id: 'orta', name: 'Orta', spot: 'kasa yanı', diameter: 10 },
-  { id: 'buyuk', name: 'Büyük', spot: 'resepsiyon, vitrin', diameter: 13 },
+  { id: 'kucuk', name: 'Küçük', spot: 'masa üstü', height: 8 },
+  { id: 'orta', name: 'Orta', spot: 'kasa yanı', height: 12 },
+  { id: 'buyuk', name: 'Büyük', spot: 'resepsiyon, vitrin', height: 20 },
 ]
-export const CUSTOM_SIZE = { min: 6, max: 20 }
+export const CUSTOM_SIZE = { min: 7, max: 23 }
 
 const clampSize = value => Math.min(CUSTOM_SIZE.max, Math.max(CUSTOM_SIZE.min, +value || CUSTOM_SIZE.min))
+export const heightOf = design =>
+  sizes.find(s => s.id === design.size)?.height ?? clampSize(design.customSize)
 export const diameterOf = design =>
-  sizes.find(s => s.id === design.size)?.diameter ?? clampSize(design.customSize)
+  heightOf(design) / models.find(m => m.id === design.model).proportion
 
-export const cm = value => value.toLocaleString('tr', { maximumFractionDigits: 1 })
-export function measures(design) {
-  const { proportion } = models.find(m => m.id === design.model)
-  const diameter = diameterOf(design)
-  return `taban ${cm(diameter)} cm, yükseklik yaklaşık ${cm(diameter * proportion)} cm`
-}
+const cm = value => value.toLocaleString('tr', { maximumFractionDigits: 1 })
+export const measures = design =>
+  `yükseklik ${cm(heightOf(design))} cm, taban çapı yaklaşık ${cm(diameterOf(design))} cm`
 
 // main and detail are the two coloured parts of a sculpture. Their shapes are
 // in models.js under the same id; proportion is the total height divided by the
 // diameter of the base; `shape` is the drawing on the picker button.
 export const models = [
   { id: 'fincan', shape: 'cup', name: 'Fincan', sector: 'Kafe', main: 'Fincan', detail: 'Buhar', proportion: 1.2, colors: { main: 'mor', detail: 'beyaz' } },
-  { id: 'makas', shape: 'scissors', name: 'Makas', sector: 'Berber ve kuaför', main: 'Sap', detail: 'Bıçak', proportion: 1.24, colors: { main: 'mavi', detail: 'beyaz' } },
+  { id: 'makas', shape: 'scissors', name: 'Makas', sector: 'Berber ve kuaför', main: 'Sap', detail: 'Bıçak', proportion: 1.23, colors: { main: 'mavi', detail: 'beyaz' } },
   { id: 'dis', shape: 'tooth', name: 'Diş', sector: 'Diş kliniği', main: 'Diş', detail: 'Halka', proportion: 0.93, colors: { main: 'beyaz', detail: 'mor' } },
 ]
 

@@ -173,13 +173,13 @@ export default function Designer() {
             </div>
             {design.size === 'ozel' && (
               <>
-                <label className="field" htmlFor="cap">Taban çapı (cm)</label>
-                <input id="cap" type="number" inputMode="decimal" min={CUSTOM_SIZE.min} max={CUSTOM_SIZE.max} step="0.5"
+                <label className="field" htmlFor="yukseklik">Yükseklik (cm)</label>
+                <input id="yukseklik" type="number" inputMode="decimal" min={CUSTOM_SIZE.min} max={CUSTOM_SIZE.max} step="0.5"
                   value={design.customSize} aria-describedby="boyut-not" onChange={e => set({ customSize: e.target.value })} />
               </>
             )}
             <p id="boyut-not" className={badSize ? 'hint warn' : 'hint'} role="status">
-              {badSize ? `${CUSTOM_SIZE.min} ile ${CUSTOM_SIZE.max} cm arasında bir çap girin.` : `Ölçüler: ${measures(design)}.`}
+              {badSize ? `${CUSTOM_SIZE.min} ile ${CUSTOM_SIZE.max} cm arasında bir yükseklik girin.` : `Ölçüler: ${measures(design)}.`}
             </p>
           </section>
 
