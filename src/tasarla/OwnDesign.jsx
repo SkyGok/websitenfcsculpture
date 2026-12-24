@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { canUpload } from '../upload'
 import { OWN_FILES, OWN_TEXT_MAX } from './options'
 
 const LARGEST = 60 * 1024 * 1024
@@ -17,11 +18,11 @@ export default function OwnDesign({ text, onText, file, onFile, rights, onRights
     setState('Dosya açılıyor…')
     const { canShow, openModel } = await import('./ownModel')
     if (!canShow(chosen.name)) {
-      onFile({ name: chosen.name, geometry: null })
-      return setState('Bu tür burada 3D gösterilemiyor. Sorun değil, dosyayı WhatsApp sohbetinden gönderirsiniz.')
+      onFile({ file: chosen, name: chosen.name, geometry: null })
+      return setState(`Bu tür burada 3D gösterilemiyor. Sorun değil, ${canUpload ? 'dosyanız yine de bize ulaşır' : 'dosyayı WhatsApp sohbetinden gönderirsiniz'}.`)
     }
     try {
-      onFile({ name: chosen.name, geometry: await openModel(chosen) })
+      onFile({ file: chosen, name: chosen.name, geometry: await openModel(chosen) })
       setState('')
     } catch (error) {
       console.warn(error)
@@ -59,7 +60,11 @@ export default function OwnDesign({ text, onText, file, onFile, rights, onRights
         </div>
       )}
       <p className="hint" role="status">{state || `${OWN_FILES.join(', ')} olabilir.`}</p>
-      <p className="own-note">Dosya şimdi bize gönderilmez, yalnızca sizin ekranınızda açılır. Siparişinizi yollarken WhatsApp sohbetine siz eklersiniz.</p>
+      <p className="own-note">
+        {canUpload
+          ? <>Sepete eklediğinizde dosya bize gönderilir. <a href="/gizlilik/" target="_blank">Dosyanızı nasıl kullanıyoruz?</a></>
+          : 'Dosya şimdi bize gönderilmez, yalnızca sizin ekranınızda açılır. Siparişinizi yollarken WhatsApp sohbetine siz eklersiniz.'}
+      </p>
 
       <label className="check">
         <input type="checkbox" checked={rights} onChange={e => onRights(e.target.checked)} id="hak" />

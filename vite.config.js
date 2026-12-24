@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         tasarla: 'tasarla/index.html', // the sculpture designer, at /tasarla/
+        gizlilik: 'gizlilik/index.html', // how we use customers' files, at /gizlilik/
       },
     },
   },

@@ -38,11 +38,11 @@ function subscribe(tell) {
 
 export const useCart = () => useSyncExternalStore(subscribe, read, () => EMPTY)
 
-// Adding the very same design again raises its count.
-export function addToCart({ design, logoName, fileName, picture }) {
-  const same = read().find(i => i.logoName === logoName && i.fileName === fileName && JSON.stringify(i.design) === JSON.stringify(design))
+// Adding the very same design again raises its count. fileCode is the upload's code (src/upload.js).
+export function addToCart({ design, logoName, fileName, fileCode, picture }) {
+  const same = read().find(i => i.logoName === logoName && i.fileName === fileName && (i.fileCode ?? '') === fileCode && JSON.stringify(i.design) === JSON.stringify(design))
   if (same) return setCount(same.id, same.count + 1)
-  write([...read(), { id: `${Date.now()}`, design, logoName, fileName, picture, count: 1 }])
+  write([...read(), { id: `${Date.now()}`, design, logoName, fileName, fileCode, picture, count: 1 }])
 }
 
 export const setCount = (id, count) =>

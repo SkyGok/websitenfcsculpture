@@ -14,4 +14,5 @@ Turkish showcase site for NFC Sculpture. React + Vite, hosted on GitHub Pages.
 - Text, designs and FAQ: `src/content.js`
 - Product photos: put them in `public/urunler/` and set `photo` on the design in `src/content.js`
 - Page title and link-preview tags: `index.html`
+- Customers' files (3D models, logos): `src/upload-config.js`, setup in `apps-script/README.md`
 - Structured data: `scripts/prerender.mjs`
