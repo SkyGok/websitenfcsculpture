@@ -6,6 +6,7 @@ export default function Stage({ design, logo, own, label, picture, view, place }
   const [scene, setScene] = useState(null)
   const [failed, setFailed] = useState(false)
   const [inPlace, setInPlace] = useState(false)
+  const [photo, setPhoto] = useState(null) // the venue's picture, once loaded
 
   useEffect(() => {
     let current = null
@@ -30,13 +31,14 @@ export default function Stage({ design, logo, own, label, picture, view, place }
   useEffect(() => { scene?.update(design, logo, own) }, [scene, design, logo, own])
 
   // Up close only the detail matters, so the venue steps back.
+  const showPlace = inPlace && view === 'whole' && photo?.dataset.place === place.src
+  useEffect(() => { scene?.enter(showPlace ? place : null, photo) }, [scene, showPlace, place, photo])
   useEffect(() => { scene?.focus(view) }, [scene, view])
-  const showPlace = inPlace && view === 'whole'
 
   return (
     <>
       <div className={showPlace ? 'stage in-place' : 'stage'}>
-        {inPlace && <img key={place.src} className="stage-place" src={place.src} alt="" />}
+        {inPlace && <img key={place.src} data-place={place.src} className="stage-place" src={place.src} alt="" onLoad={e => setPhoto(e.currentTarget)} />}
         <div ref={box} className="stage-view" role="img" aria-label={label} />
         {!scene && (
           <p className="stage-note">
@@ -44,10 +46,7 @@ export default function Stage({ design, logo, own, label, picture, view, place }
           </p>
         )}
         {scene && view === 'whole' && (
-          <button type="button" className="stage-switch" onClick={() => {
-            if (!inPlace) scene.reset()
-            setInPlace(!inPlace)
-          }}>{inPlace ? 'Sade görünüm' : place.label}</button>
+          <button type="button" className="stage-switch" onClick={() => setInPlace(!inPlace)}>{inPlace ? 'Sade görünüm' : place.label}</button>
         )}
       {scene && (
         <div className="stage-tools">

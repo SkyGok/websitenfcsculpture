@@ -231,6 +231,6 @@ export const reviews = [
     photo: { src: '/urunler/yorum-kafe.webp', width: 740, height: 1194, alt: 'Kafe tezgâhında siyah beyaz damalı roket heykel, önünde NFC tabanı ve bilgi kartı' },
   },
   { sample: true, name: 'Elif Karaca', business: 'Mor Tarak Kuaför', product: 'Logo Heykeli, orta boy', stars: 5, date: '2026-12-19', text: 'Renkleri salona göre seçtik. Kasanın yanında dekor gibi duruyor.' },
-  { sample: true, name: 'Murat Şahin', business: 'Sakin Makas Berber', product: 'Makas, orta boy', stars: 5, date: '2026-12-01', text: 'Müşteri aynanın önünde görüp ne olduğunu soruyor, telefonunu yaklaştırınca anlıyor.' },
+  { sample: true, name: 'Murat Şahin', business: 'Sakin Makas Berber', product: 'Makas, orta boy', stars: 5, date: '2026-12-01', text: 'Müşteri aynanın önünde görüp ne olduğunu soruyor. Konu açılınca çoğu “e biz de yorum atalım” diyor.' },
   { sample: true, name: 'Zeynep Aydın', business: 'Asmaaltı Sofrası, restoran', product: 'Şef Şapkası, küçük boy', stars: 5, date: '2026-11-20', text: 'Hesapla birlikte masaya bırakıyoruz. Anlatmamıza gerek kalmıyor.' },
 ]

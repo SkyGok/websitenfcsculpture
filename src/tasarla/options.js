@@ -95,19 +95,25 @@ export const NAME_MAX = 28
 // Shown on the base until the customer types; never sent as the text to print.
 const SAMPLE_NAME = 'İşletme Adı'
 
-// The venue behind the sculpture when the customer asks to see it in place
-const places = {
-  fincan: ['kafe', 'Kafede gör'], makas: ['berber', 'Berberde gör'], dis: ['klinik', 'Klinikte gör'],
-  'sef-sapkasi': ['restoran', 'Restoranda gör'], zil: ['otel', 'Otelde gör'], logo: ['kasa', 'Kasada gör'],
+// The venue photos, square, and how the sculpture stands in each as if it had been
+// photographed there. at: the middle of the base on the counter, and width: a round
+// base's width there, both as shares of the picture. pitch: how far the camera looks
+// down, and turn: the sculpture's angle at first, in degrees. light: exposure.
+const venues = {
+  kafe: { label: 'Kafede gör', at: [0.5, 0.8], width: 0.44, pitch: 18, turn: 24, light: 1 },
+  berber: { label: 'Berberde gör', at: [0.5, 0.805], width: 0.42, pitch: 13, turn: 20, light: 1 },
+  klinik: { label: 'Klinikte gör', at: [0.5, 0.745], width: 0.42, pitch: 18, turn: 22, light: 1.05 },
+  restoran: { label: 'Restoranda gör', at: [0.5, 0.77], width: 0.4, pitch: 17, turn: 20, light: 0.95 },
+  otel: { label: 'Otelde gör', at: [0.5, 0.76], width: 0.5, pitch: 15.5, turn: 20, light: 1 },
+  kasa: { label: 'Kasada gör', at: [0.51, 0.785], width: 0.45, pitch: 13.5, turn: 22, light: 1.05 },
 }
+const venueOf = { fincan: 'kafe', makas: 'berber', dis: 'klinik', 'sef-sapkasi': 'restoran', zil: 'otel', logo: 'kasa' }
 const backdrops = {
   kafe: '/urunler/ortam-kafe.webp', berber: '/urunler/ortam-berber.webp', klinik: '/urunler/ortam-klinik.webp',
   restoran: '/urunler/ortam-restoran.webp', otel: '/urunler/ortam-otel.webp', kasa: '/urunler/ortam-kasa.webp',
 }
-export const placeOf = id => {
-  const [place, label] = places[id] ?? places.logo
-  return { src: backdrops[place], label }
-}
+const places = Object.fromEntries(Object.keys(venues).map(id => [id, { ...venues[id], src: backdrops[id] }]))
+export const placeOf = id => places[venueOf[id] ?? 'kasa']
 
 export const initialDesign = {
   model: 'fincan',

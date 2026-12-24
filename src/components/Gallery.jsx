@@ -10,18 +10,18 @@ function Design({ item }) {
   const tag = item.photo ? null : 'Konsept'
   return (
     <li className="design">
-      <div className="design-image">
+      <a className="design-image" href={`/tasarla/#${model.id}`} tabIndex="-1" aria-hidden="true">
         {item.photo
           ? <img src={item.photo} alt={item.visual ? `${title}, temsili görsel` : title} width="800" height="800" loading="lazy" />
           : <Sculpture shape={item.shape} title={`${title}, konsept çizim`} />}
         {tag && <span className="tag">{tag}</span>}
-      </div>
+      </a>
       <p className="design-sector">{item.sector}</p>
       <h3>{item.name}</h3>
       <p>{item.text}</p>
       <div className="design-buy">
         <p><b>{cheapest}</b> başlayan</p>
-        <a href={`/tasarla/#${model.id}`} className="btn btn-quiet" aria-label={`${item.name} heykelini tasarla`}>Bunu tasarla</a>
+        <a href={`/tasarla/#${model.id}`} className="btn btn-primary" aria-label={`${item.name}: bunu tasarla`}>Bunu tasarla</a>
       </div>
     </li>
   )
@@ -46,7 +46,7 @@ export default function Gallery() {
             <h3>Aradığınız tasarım burada yok mu?</h3>
             <p>Aklınızdakini anlatın ya da 3D dosyanızı ekleyin, size teklif verelim.</p>
           </div>
-          <a href="/tasarla/#kendi" className="btn btn-quiet">Kendi tasarımımı istiyorum</a>
+          <a href="/tasarla/#kendi" className="btn btn-light">Kendi tasarımımı istiyorum</a>
         </div>
       </div>
     </section>

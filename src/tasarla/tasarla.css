@@ -1,4 +1,9 @@
 /* The sculpture designer (/tasarla/). Colours and buttons come from index.css. */
+/* Back to the site. The design is kept in the browser. */
+.home-link { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; margin-left: auto; margin-right: 0.6rem; padding-inline: 1rem; border: 1px solid var(--line); border-radius: 0.7rem; font-weight: 600; }
+.home-link:hover { border-color: var(--accent-soft); }
+.home-link svg { width: 18px; height: 18px; fill: none; stroke: var(--accent-soft); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
 .restart { min-height: 44px; margin-top: 1.5rem; color: var(--muted); font-weight: 500; cursor: pointer; }
 .restart:hover { color: var(--text); }
 
@@ -31,9 +36,11 @@
 @keyframes draw { from { stroke-dashoffset: 24; } }
 @keyframes swell { 45% { transform: scale(1.05); } }
 
-/* The venue behind the sculpture */
-.stage-place { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; opacity: 0; transition: opacity 0.3s; }
+/* The venue behind the sculpture. The place is also in scene.js (PLATE_Y). */
+.stage-place { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; opacity: 0; transition: opacity 0.3s; }
 .in-place .stage-place { opacity: 1; }
+/* The photo has one distance */
+.in-place .stage-zoom { display: none; }
 @starting-style { .in-place .stage-place { opacity: 0; } }
 
 .bases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin-top: 1.5rem; }
@@ -125,6 +132,7 @@
   .designer h1 { font-size: 1.35rem; }
   /* The sculpture stays in view while the choices scroll under it. */
   .navbar { position: static; }
+  .home-link { padding-inline: 0.65rem; }
   html { scroll-padding-top: calc(clamp(230px, 38vh, 360px) + 28px); }
   .designer-stage { top: 0; z-index: 10; margin-inline: -1.5rem; padding: 0.6rem 1.5rem; background: var(--bg); }
   .stage { height: clamp(230px, 38vh, 360px); }
