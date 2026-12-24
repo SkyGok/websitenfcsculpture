@@ -1,0 +1,36 @@
+# Değişiklik günlüğü
+
+Siteyle ilgili her değişiklik buraya yazılır: tarih, kim, ne, neden, nerede (commit/PR).
+En yeni kayıt en üstte. Saatler Türkiye saati (UTC+3).
+
+## 2026-12-23
+
+### Hero açıklama metni değişti (Arda)
+- Başlığın altındaki paragraf: "İşletmenizin konseptine özel, 3D yazıcıyla ürettiğimiz NFC heykeller. Kasada ya da masada dekor gibi durur; müşteriniz telefonunu dokundurunca Google yorum sayfanız, menünüz veya dilediğiniz sayfa açılır." Başlık aynı kaldı.
+
+## 2026-12-20
+
+### Hero: kaydırılabilir ürün vitrini, demo "Nasıl çalışır"a taşındı
+- Ne: Sayfanın en üstünde, başlığın yanında 2 görselli kaydırılabilir vitrin (`HeroShowcase.jsx`): 1) telefonun heykele dokunduğu sahne, 2) 6 heykel + personel anahtarlıkları. Ok tuşları, noktalar, mobilde parmakla kaydırma. Otomatik geçiş yok. Köşe etiketi yok, altyazıda "Temsili görsel." notu var; metinleri `content.js` → `heroSlides`.
+- "Telefonu dokundur" demosu silinmedi, "Nasıl çalışır?" bölümünün altına taşındı.
+- Neden: Ziyaretçi ürünü ilk ekranda görsün (Arda'nın isteği).
+
+### Tasarım görselleri: konsept çizimler yerine yapay zekâ görselleştirmeleri
+- Ne: 6 tasarımın galeri görseli, Gemini ile üretilmiş ürün görselleştirmeleriyle değişti (`public/urunler/*.webp`, 800×800, toplam ~170 KB). Görsellerin köşesinde etiket yok (Arda'nın tercihi); bölüm açıklamasında "Görseller temsilidir." yazıyor.
+- Eski çizimler silinmedi: `src/components/Sculpture.jsx` aynen duruyor (hero demosu hâlâ kullanıyor). Bir tasarımda `content.js` içindeki `photo` satırı silinirse çizim geri gelir.
+- Neden: Sitede ürünün gerçeğe yakın hali görünsün. Görseller gerçek ürün fotoğrafı olmadığı için etiketle açıkça belirtildi.
+
+### Otomatik yayın eklendi
+- Ne: `.github/workflows/deploy.yml`. `main`'e gelen her commit derlenip `gh-pages` dalına yayınlanır. Elle `npm run deploy` artık gerekmez (yine de çalışır).
+- Neden: Bugün yeni site yayınlandıktan sonra birkaç saat boyunca kaynak kodu `main`'de değildi. Otomatik yayınla canlı site ile kod ayrışamaz.
+
+### Yeni sitenin kaynak kodu push edildi (20:51–20:53, Gökhan)
+- Commit `9da1e55`, `73249e4`. `main`'den derlenen çıktı, canlıdaki `gh-pages` ile birebir aynı (Claude doğruladı).
+
+### Site baştan yeniden yazıldı ve yayınlandı (15:37, Gökhan)
+- `gh-pages` commit `632935e`. Türkçe meta veriler, OG görseli, robots.txt, sitemap.xml, JSON-LD, prerender, 404 sayfası. Stok görseller ve kanıtsız yorum/istatistikler kaldırıldı; 6 konsept tasarım ve "Telefonu dokundur" demosu eklendi. Ayrıntı: `notes/2026-12-20.txt`.
+
+## Önceki yayınlar (ayrıntı bilinmiyor)
+- 2026-11-01 — `gh-pages` `f458b35`
+- 2026-08-06 — alan adı (CNAME) bağlandı
+- 2026-07-31 → 08-06 — ilk sürüm (Vite + React şablonu)

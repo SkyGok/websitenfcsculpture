@@ -16,42 +16,57 @@ export const navLinks = [
   { label: 'Tasarla', href: '/tasarla/' },
 ]
 
-// To show a real product, put the photo in public/urunler/ and add
-// photo: '/urunler/fincan.webp'. It replaces the drawing and the
-// "Konsept" label goes away.
+// Images live in public/urunler/ (800x800 WebP).
+// - photo + visual: true  -> AI/3D visualisation (not a real photo); no corner label,
+//   the section text says the images are representative ("temsili").
+// - photo without visual  -> real product photo, no label.
+// - no photo              -> the drawing from Sculpture.jsx, with a "Konsept" label.
+// The drawings (shape) stay in the code; remove photo to bring one back.
 export const designs = [
   {
     shape: 'cup',
+    photo: '/urunler/fincan.webp',
+    visual: true,
     name: 'Fincan',
     sector: 'Kafe',
     text: 'Masada ya da kasada duran, buharı da baskının parçası olan bir fincan.',
   },
   {
     shape: 'scissors',
+    photo: '/urunler/makas.webp',
+    visual: true,
     name: 'Makas',
     sector: 'Berber ve kuaför',
     text: 'Ayna önüne yakışan, dik duran bir makas. Tıraş bitince tam göz hizasında.',
   },
   {
     shape: 'hat',
+    photo: '/urunler/sef-sapkasi.webp',
+    visual: true,
     name: 'Şef Şapkası',
     sector: 'Restoran',
     text: 'Hesapla birlikte masaya gelen küçük bir şef şapkası.',
   },
   {
     shape: 'bell',
+    photo: '/urunler/resepsiyon-zili.webp',
+    visual: true,
     name: 'Resepsiyon Zili',
     sector: 'Otel',
     text: 'Herkesin tanıdığı resepsiyon zili. Bu kez çalmak yerine telefon dokunduruluyor.',
   },
   {
     shape: 'tooth',
+    photo: '/urunler/dis.webp',
+    visual: true,
     name: 'Diş',
     sector: 'Diş kliniği',
     text: 'Bekleme alanı ve danışma bankosu için yumuşak hatlı bir diş formu.',
   },
   {
     shape: 'logo',
+    photo: '/urunler/logo.webp',
+    visual: true,
     name: 'Logo Heykeli',
     sector: 'Markaya özel',
     text: 'İşletmenin kendi logosunun üç boyutlu hâli.',
@@ -104,5 +119,22 @@ export const faqs = [
   {
     q: 'Yorum karşılığında indirim veya hediye verilebilir mi?',
     a: 'Hayır, bu Google kurallarına aykırıdır. Heykel yalnızca yorum sayfasına ulaşmayı kolaylaştırır; yorum yazıp yazmamak ve ne yazılacağı tamamen müşteriye aittir.',
+  },
+]
+
+// Hero showcase: the first thing visitors see. 16:9 images in public/urunler/.
+// visual: true adds "Temsili görsel." to the caption (not a real product photo).
+export const heroSlides = [
+  {
+    src: '/urunler/hero-dokunma.webp',
+    alt: 'Kafe masasındaki mor fincan biçimli NFC heykele telefon dokunduruluyor, ekranda yıldız puanlama açılıyor',
+    caption: 'Telefon heykele dokunur, yorum sayfası açılır.',
+    visual: true,
+  },
+  {
+    src: '/urunler/hero-anahtarlik.webp',
+    alt: 'Altı NFC heykel yan yana, her birinin önünde aynı tasarımda personel anahtarlığı',
+    caption: 'Altı tasarım ve her birinin personel anahtarlığı.',
+    visual: true,
   },
 ]

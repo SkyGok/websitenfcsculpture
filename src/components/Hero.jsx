@@ -1,4 +1,4 @@
-import TapDemo from './TapDemo'
+import HeroShowcase from './HeroShowcase'
 
 export default function Hero() {
   return (
@@ -7,8 +7,10 @@ export default function Hero() {
         <div>
           <h1>Telefonu dokundurun, Google yorum sayfanız açılsın.</h1>
           <p className="lead">
-            İşletmeler için 3D yazıcıyla ürettiğimiz NFC heykeller. Masada dekor
-            gibi durur, müşterinizi tek dokunuşla yorum sayfanıza götürür.
+            İşletmenizin konseptine özel, 3D yazıcıyla ürettiğimiz NFC
+            heykeller. Kasada ya da masada dekor gibi durur; müşteriniz
+            telefonunu dokundurunca Google yorum sayfanız, menünüz veya
+            dilediğiniz sayfa açılır.
           </p>
           <div className="actions">
             <a href="#tasarimlar" className="btn btn-primary">Tasarımları incele</a>
@@ -16,7 +18,7 @@ export default function Hero() {
             <a href="#nasil-calisir" className="btn btn-quiet">Nasıl çalışır?</a>
           </div>
         </div>
-        <TapDemo />
+        <HeroShowcase />
       </div>
     </section>
   )
