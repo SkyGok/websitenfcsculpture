@@ -30,10 +30,11 @@ export default function Stage({ design, logo, own, label, picture, view, place }
 
   useEffect(() => { scene?.update(design, logo, own) }, [scene, design, logo, own])
 
-  // Up close only the detail matters, so the venue steps back.
-  const showPlace = inPlace && view === 'whole' && photo?.dataset.place === place.src
+  // The venue stays until the visitor leaves it, whatever they choose meanwhile.
+  const seen = inPlace ? 'whole' : view
+  const showPlace = inPlace && photo?.dataset.place === place.src
   useEffect(() => { scene?.enter(showPlace ? place : null, photo) }, [scene, showPlace, place, photo])
-  useEffect(() => { scene?.focus(view) }, [scene, view])
+  useEffect(() => { scene?.focus(seen) }, [scene, seen])
 
   return (
     <>
@@ -45,7 +46,7 @@ export default function Stage({ design, logo, own, label, picture, view, place }
             {failed ? 'Tarayıcınız 3D görüntüyü açamadı. Seçimlerinizi yine de yapıp sepete ekleyebilirsiniz.' : 'Heykel hazırlanıyor…'}
           </p>
         )}
-        {scene && view === 'whole' && (
+        {scene && (
           <button type="button" className="stage-switch" onClick={() => setInPlace(!inPlace)}>{inPlace ? 'Sade görünüm' : place.label}</button>
         )}
       {scene && (
