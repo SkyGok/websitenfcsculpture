@@ -150,7 +150,9 @@ h3 { font-size: 1.2rem; font-weight: 700; }
 .review img { width: 100%; max-width: 21rem; height: auto; margin-top: 1rem; border-radius: 0.8rem; }
 /* The one with a photo stands beside the others, its text next to the whole picture */
 @media (min-width: 1101px) {
-  .reviews { grid-template-columns: 1fr 1.45fr; }
+  .reviews { grid-template-columns: 1fr 23.5rem; }
+  .reviews:has(.has-photo) { grid-template-columns: 1fr 1.45fr; }
+  .product-photo { grid-column: 2; grid-row: 1 / span 3; }
   .has-photo { position: relative; grid-column: 2; grid-row: 1 / span 3; min-height: 36.5rem; padding-right: 23.5rem; }
   .has-photo img { position: absolute; top: 1.25rem; right: 1.25rem; width: 21rem; max-width: none; margin: 0; }
 }

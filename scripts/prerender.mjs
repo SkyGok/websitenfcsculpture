@@ -4,17 +4,12 @@
 import { readFile, rm, writeFile } from 'node:fs/promises'
 
 import { reviews } from '../src/content.js'
-import { DUMMY_NUMBER, WHATSAPP_NUMBER } from '../src/tasarla/options.js'
 
-// Orders must not go to a made-up number on the live site, and made-up reviews
-// must not be shown there.
-const unfinished = [
-  WHATSAPP_NUMBER === DUMMY_NUMBER && 'Set WHATSAPP_NUMBER in src/tasarla/options.js.',
-  reviews.some(r => r.sample) && 'Replace the sample reviews in src/content.js with real ones, or remove them.',
-].filter(Boolean)
-if (unfinished.length) {
+// A review is either labelled as a sample or links to the real one.
+const unlabelled = reviews.filter(r => !r.sample && !r.url)
+if (unlabelled.length) {
   await rm(new URL('../dist/', import.meta.url), { recursive: true, force: true })
-  throw new Error(`Not ready to publish. ${unfinished.join(' ')}`)
+  throw new Error(`Not ready to publish. In src/content.js, give these reviews a url, or sample: true if they are made up: ${unlabelled.map(r => r.name).join(', ')}`)
 }
 
 const ssrDir = new URL('../dist-ssr/', import.meta.url)

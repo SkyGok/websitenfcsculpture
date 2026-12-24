@@ -1,9 +1,7 @@
 // Everything the customer can choose, the prices, and the order message.
 
-// TODO: the WhatsApp number orders go to, with country code and digits only.
-// This one is made up and reaches nobody; `npm run build` stops while it is here.
-export const DUMMY_NUMBER = '900000000000'
-export const WHATSAPP_NUMBER = DUMMY_NUMBER
+// The WhatsApp number orders go to, with country code and digits only.
+export const WHATSAPP_NUMBER = '905303518288'
 
 // Sample colours: match these to the filaments in stock.
 export const palette = [

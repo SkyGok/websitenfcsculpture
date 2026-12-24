@@ -3,6 +3,14 @@
 Siteyle ilgili her değişiklik buraya yazılır: tarih, kim, ne, neden, nerede (commit/PR).
 En yeni kayıt en üstte. Saatler Türkiye saati (UTC+3).
 
+## 2026-12-24
+
+### Yeni sürüm: tasarlayıcı, fiyatlar, sepet, yorumlar (Arda, PR #3)
+- Ne: `/tasarla/` sayfasında 5 adımlı 3D tasarlayıcı, "Kendi tasarımımı istiyorum" seçeneği, "… TL'den başlayan" fiyatlar, tek WhatsApp mesajına dönüşen sepet, "Mekânınızda nasıl durur?" ve yorumlar bölümleri.
+- Siparişler `src/tasarla/options.js` içindeki `WHATSAPP_NUMBER` numarasına gider.
+- Kafedeki roket heykelin fotoğrafı gerçektir ve mekân sahibinin onayıyla kullanılır. Yanında yorum yoktur.
+- Yorumlar örnektir: "Örnek" etiketi ve bölüm başındaki açıklama bunu söyler. Gerçek yorum gelince `src/content.js` → `reviews` içinde değiştirilir; etiketi de bağlantısı da olmayan yorum derlemeyi durdurur.
+
 ## 2026-12-23
 
 ### Hero açıklama metni değişti (Arda)

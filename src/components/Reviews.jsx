@@ -1,4 +1,4 @@
-import { reviews } from '../content'
+import { productPhoto, reviews } from '../content'
 
 const newestFirst = [...reviews].sort((a, b) => b.date.localeCompare(a.date))
 
@@ -10,6 +10,8 @@ function ago(date) {
   if (days < 365) return `${Math.floor(days / 30)} ay önce`
   return `${Math.floor(days / 365)} yıl önce`
 }
+
+const hasSamples = reviews.some(r => r.sample)
 
 const avatars = ['#7c3aed', '#0f766e', '#b45309', '#be185d', '#1d4ed8']
 
@@ -32,20 +34,33 @@ function Review({ color, review: { name, business, product, stars, date, text, u
       <p className="review-product">Aldığı ürün: <b>{product}</b></p>
       <blockquote>{text}</blockquote>
       {url && <a href={url} target="_blank" rel="noreferrer">Yorumu Google’da aç</a>}
-      {photo && <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />}
+      {photo && <Photo photo={photo} />}
     </li>
   )
+}
+
+function Photo({ photo }) {
+  return <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
 }
 
 export default function Reviews() {
   if (!reviews.length) return null
   return (
-    <section id="yorumlar" className="section">
+    // Search results would quote a sample without its label
+    <section id="yorumlar" className="section" data-nosnippet={hasSamples || undefined}>
       <div className="wrap">
         <div className="section-head">
           <h2>İşletmeler ne diyor?</h2>
+          {hasSamples && <p>“Örnek” etiketli yorumlar bizim yazdığımız örnek metinlerdir, gerçek müşteri yorumu değildir.</p>}
         </div>
         <ul className="reviews">
+          {!reviews.some(r => r.photo) && (
+            <li className="review product-photo">
+              <h3>{productPhoto.title}</h3>
+              <p>{productPhoto.product}</p>
+              <Photo photo={productPhoto} />
+            </li>
+          )}
           {newestFirst.map((r, i) => <Review key={r.text} review={r} color={avatars[i % avatars.length]} />)}
         </ul>
       </div>
