@@ -1,6 +1,8 @@
 // All text that changes often lives here. The FAQ is also used for the
 // structured data that scripts/prerender.mjs adds for search engines.
 
+import { liraFrom, sizes } from './tasarla/options.js'
+
 export const site = {
   name: 'NFC Sculpture',
   url: 'https://nfcsculpture.com/',
@@ -10,6 +12,7 @@ export const site = {
 
 export const navLinks = [
   { label: 'Tasarımlar', href: '#tasarimlar' },
+  { label: 'Fiyatlar', href: '#fiyatlar' },
   { label: 'Nasıl çalışır?', href: '#nasil-calisir' },
   { label: 'Karşılaştırma', href: '#karsilastirma' },
   { label: 'Sorular', href: '#sss' },
@@ -97,6 +100,18 @@ export const comparison = [
 
 export const faqs = [
   {
+    q: 'Fiyatlar nasıl belirleniyor?',
+    a: `Fiyatlar boya göre değişir: ${sizes.map(s => `${s.name} (${s.height} cm) ${liraFrom(s.price)}`).join(', ')} başlar. Net fiyatı tasarımınıza göre WhatsApp’tan iletiriz. Özel boylar için teklif veririz, toplu alımlarda size özel fiyat sunarız.`,
+  },
+  {
+    q: 'Nasıl sipariş veririm?',
+    a: 'Bir tasarım seçin, renklerini, yazısını ve boyunu belirleyip sepete ekleyin. Sepetiniz hazır bir WhatsApp mesajına dönüşür. Logonuz varsa aynı sohbetten gönderirsiniz. Onayınız olmadan üretime başlanmaz.',
+  },
+  {
+    q: 'Kendi tasarımımı yaptırabilir miyim?',
+    a: 'Evet. Tasarlayıcıda “Kendi tasarımımı istiyorum” seçeneğini açın, istediğinizi anlatın veya 3D dosyanızı seçin. Dosyayı WhatsApp sohbetinden gönderirsiniz, biz de basılabilirliğine bakıp size teklif veririz.',
+  },
+  {
     q: 'NFC heykel nedir?',
     a: 'İçine küçük bir NFC çipi yerleştirilmiş, 3D yazıcıyla üretilen dekoratif bir objedir. Telefon yaklaştırıldığında Google yorum sayfası gibi önceden belirlenmiş bir bağlantıyı açar.',
   },
@@ -136,5 +151,86 @@ export const heroSlides = [
     alt: 'Altı NFC heykel yan yana, her birinin önünde aynı tasarımda personel anahtarlığı',
     caption: 'Altı tasarım ve her birinin personel anahtarlığı.',
     visual: true,
+  },
+]
+
+// Where the sculptures stand. These are visualisations, labelled "Temsili görsel".
+export const places = [
+  {
+    tab: 'Kafe',
+    src: '/urunler/yerinde-kafe.webp',
+    title: 'Masada, elinin altında',
+    text: 'Müşteriniz kahvesini içerken heykel masada durur. Masa için Küçük boyu (9 cm) düşündük.',
+    alt: 'Kafe masasında mor fincan biçimli NFC heykel, temsili görsel',
+    href: '/tasarla/#fincan',
+    action: 'Fincanı tasarla',
+  },
+  {
+    tab: 'Restoran',
+    src: '/urunler/yerinde-restoran.webp',
+    title: 'Hesapla birlikte',
+    text: 'Hesap geldiğinde masada duran bir şef şapkası. Masa için Küçük boy (9 cm) yeterli.',
+    alt: 'Restoran masasında şef şapkası biçimli NFC heykel, temsili görsel',
+    href: '/tasarla/#sef-sapkasi',
+    action: 'Şef şapkasını tasarla',
+  },
+  {
+    tab: 'Berber',
+    src: '/urunler/yerinde-berber.webp',
+    title: 'Aynanın önünde',
+    text: 'Tıraş bitince müşterinin tam karşısında kalır. Orta boy (15 cm) tezgâha uygun.',
+    alt: 'Berber aynasının önünde makas biçimli NFC heykel, temsili görsel',
+    href: '/tasarla/#makas',
+    action: 'Makası tasarla',
+  },
+  {
+    tab: 'Otel',
+    src: '/urunler/yerinde-otel.webp',
+    title: 'Resepsiyonda',
+    text: 'Çıkış işlemi yapılırken göz önündedir. Geniş banko için Büyük boy (21 cm).',
+    alt: 'Otel resepsiyonunda zil biçimli NFC heykel, temsili görsel',
+    href: '/tasarla/#zil',
+    action: 'Resepsiyon zilini tasarla',
+  },
+  {
+    tab: 'Klinik',
+    src: '/urunler/yerinde-klinik.webp',
+    title: 'Danışma bankosunda',
+    text: 'Yeni randevu verilirken bankoda durur. Orta boy (15 cm) uygun.',
+    alt: 'Diş kliniği bankosunda diş biçimli NFC heykel, temsili görsel',
+    href: '/tasarla/#dis',
+    action: 'Dişi tasarla',
+  },
+  {
+    tab: 'Kasa',
+    src: '/urunler/yerinde-kasa.webp',
+    title: 'Ödeme cihazının yanında',
+    text: 'Kendi logonuz kasanın yanında, ödeme sırasında görünür. Orta boy (15 cm) uygun.',
+    alt: 'Kasada ödeme cihazının yanında logo biçimli NFC heykel, temsili görsel',
+    href: '/tasarla/#logo',
+    action: 'Logonuzla tasarla',
+  },
+]
+
+// What businesses say, laid out like a Google review. For a real one, copy the review
+// as it stands on Google and put its link in url:
+//   { name: '…', business: '…', product: '…', stars: 5, date: '2026-12-09', text: '…', url: 'https://maps.app.goo.gl/…' }
+// The page sorts them, newest first, and writes the date as Google does ("2 hafta önce").
+// photo is optional; the one with a photo gets the wide card, so keep it to one.
+// sample: true -> written by us to show the layout; the names are made up. It is labelled on the page, and
+// the site cannot be built for release while one is left.
+export const reviews = [
+  { sample: true, name: 'Elif Karaca', business: 'Mor Tarak Kuaför', product: 'Logo Heykeli, orta boy', stars: 5, date: '2026-12-19', text: 'Renkleri salona göre seçtik. Kasanın yanında dekor gibi duruyor.' },
+  { sample: true, name: 'Murat Şahin', business: 'Sakin Makas Berber', product: 'Makas, orta boy', stars: 5, date: '2026-12-01', text: 'Müşteri aynanın önünde görüp ne olduğunu soruyor, telefonunu yaklaştırınca anlıyor.' },
+  { sample: true, name: 'Zeynep Aydın', business: 'Asmaaltı Sofrası, restoran', product: 'Şef Şapkası, küçük boy', stars: 5, date: '2026-11-20', text: 'Hesapla birlikte masaya bırakıyoruz. Anlatmamıza gerek kalmıyor.' },
+  {
+    sample: true,
+    name: 'Emre Yıldırım',
+    business: 'Üçüncü Fincan Kahve',
+    product: 'Özel sipariş, roket heykel',
+    stars: 5,
+    date: '2026-12-09',
+    text: 'Tezgâhın üstüne koyduk, sipariş beklerken telefonunu yaklaştırıp deniyorlar.',
+    photo: { src: '/urunler/yorum-kafe.webp', width: 740, height: 1194, alt: 'Kafe tezgâhında siyah beyaz damalı roket heykel, önünde NFC tabanı ve bilgi kartı' },
   },
 ]

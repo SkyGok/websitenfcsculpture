@@ -9,7 +9,6 @@ const CAP = 0.727 // height of Inter's capitals, as a share of the font size
 
 export const NAME_ARC = 1.9 // how far the name may run around the base, in radians
 const BAND = BASE.height - 2 * BASE.bevel // the straight part of the base's side, mm
-const NAME_WIDTH = NAME_ARC * BASE.radius // mm
 const CAP_MAX = 8 // mm
 
 function canvas(width, height) {
@@ -21,19 +20,20 @@ function canvas(width, height) {
 
 const measurer = typeof document === 'undefined' ? null : canvas(1, 1)[1]
 
-// Height of the capital letters in mm once the name fits the front of the base.
-export function capHeight(name) {
+// Height of the capital letters in mm once the name fits a base's front, which
+// has room for `room` mm of text.
+export function capHeight(name, room) {
   measurer.font = `750 100px ${FONT}`
   const width = measurer.measureText(name).width / 100 / CAP // for capitals 1 mm high
-  return Math.min(CAP_MAX, (NAME_WIDTH - 4) / Math.max(width, 0.01))
+  return Math.min(CAP_MAX, (room - 4) / Math.max(width, 0.01))
 }
 
 export const NAME_BAND = BAND
 
-export function drawName(name) {
-  const px = 2048 / NAME_WIDTH
+export function drawName(name, room) {
+  const px = 2048 / room
   const [el, ctx] = canvas(2048, Math.round(BAND * px))
-  const cap = capHeight(name) * px
+  const cap = capHeight(name, room) * px
   ctx.font = `750 ${cap / CAP}px ${FONT}`
   ctx.textAlign = 'center'
   ctx.fillStyle = '#fff'
@@ -41,16 +41,26 @@ export function drawName(name) {
   return el
 }
 
+// The mark is engraved in the base, in its colour, as on the bases we print.
 export function drawNfcMark() {
   const [el, ctx] = canvas(256, 256)
-  ctx.strokeStyle = '#fff'
-  ctx.lineWidth = 20
-  ctx.lineCap = 'round'
-  for (const r of [40, 85, 130, 175]) {
+  const mark = (color, down) => {
+    ctx.strokeStyle = ctx.fillStyle = color
+    ctx.lineWidth = 21
+    for (const r of [75, 120, 165]) {
+      ctx.beginPath()
+      ctx.arc(128, 205 + down, r, -Math.PI / 2 - 0.8, -Math.PI / 2 + 0.8)
+      ctx.stroke()
+    }
     ctx.beginPath()
-    ctx.arc(45, 128, r, -0.62, 0.62)
-    ctx.stroke()
+    ctx.ellipse(128, 205 + down, 25, 20, 0, 0, Math.PI * 2)
+    ctx.fill()
   }
+  mark('rgba(255, 255, 255, 0.5)', 5) // light on the near edge of the groove
+  ctx.globalCompositeOperation = 'destination-out'
+  mark('#000', 0)
+  ctx.globalCompositeOperation = 'source-over'
+  mark('rgba(0, 0, 0, 0.72)', 0)
   return el
 }
 
@@ -109,6 +119,16 @@ export function heightMap(el, width) {
     data = soft
   }
   return { data, width, height }
+}
+
+// Stands in for what the customer has not given yet: their logo, or their design.
+export function sampleLogo(text) {
+  const [el, ctx] = canvas(1024, 1024)
+  ctx.font = `800 ${text.length > 1 ? 330 : 760}px ${FONT}`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(text, 512, 512)
+  return el
 }
 
 export function loadLogo(file) {

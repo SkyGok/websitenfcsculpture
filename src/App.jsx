@@ -2,6 +2,9 @@ import { SculptureDefs } from './components/Sculpture'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Gallery from './components/Gallery'
+import Places from './components/Places'
+import Reviews from './components/Reviews'
+import Prices from './components/Prices'
 import HowItWorks from './components/HowItWorks'
 import Comparison from './components/Comparison'
 import FAQ from './components/FAQ'
@@ -16,6 +19,9 @@ export default function App() {
       <main id="icerik">
         <Hero />
         <Gallery />
+        <Places />
+        <Reviews />
+        <Prices />
         <HowItWorks />
         <Comparison />
         <FAQ />

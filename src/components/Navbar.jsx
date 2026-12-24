@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { navLinks } from '../content'
+import Cart from './Cart'
 import Logo from './Logo'
 
 export default function Navbar() {
@@ -9,6 +10,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="wrap navbar-row">
         <Logo />
+        <Cart />
         <button
           type="button"
           className="menu-btn"

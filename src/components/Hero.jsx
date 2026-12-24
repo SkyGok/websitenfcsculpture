@@ -1,3 +1,4 @@
+import { liraFrom, sizes } from '../tasarla/options'
 import HeroShowcase from './HeroShowcase'
 
 export default function Hero() {
@@ -13,10 +14,10 @@ export default function Hero() {
             dilediğiniz sayfa açılır.
           </p>
           <div className="actions">
-            <a href="#tasarimlar" className="btn btn-primary">Tasarımları incele</a>
-            <a href="/tasarla/" className="btn btn-quiet">Kendi heykelinizi tasarlayın</a>
-            <a href="#nasil-calisir" className="btn btn-quiet">Nasıl çalışır?</a>
+            <a href="/tasarla/" className="btn btn-primary">Tasarlayın, sipariş verin</a>
+            <a href="#tasarimlar" className="btn btn-quiet">Tasarımları incele</a>
           </div>
+          <p className="hero-price">{liraFrom(Math.min(...sizes.map(s => s.price)))} başlayan fiyatlarla</p>
         </div>
         <HeroShowcase />
       </div>

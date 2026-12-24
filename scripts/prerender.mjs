@@ -3,6 +3,20 @@
 // without running JavaScript.
 import { readFile, rm, writeFile } from 'node:fs/promises'
 
+import { reviews } from '../src/content.js'
+import { DUMMY_NUMBER, WHATSAPP_NUMBER } from '../src/tasarla/options.js'
+
+// Orders must not go to a made-up number on the live site, and made-up reviews
+// must not be shown there.
+const unfinished = [
+  WHATSAPP_NUMBER === DUMMY_NUMBER && 'Set WHATSAPP_NUMBER in src/tasarla/options.js.',
+  reviews.some(r => r.sample) && 'Replace the sample reviews in src/content.js with real ones, or remove them.',
+].filter(Boolean)
+if (unfinished.length) {
+  await rm(new URL('../dist/', import.meta.url), { recursive: true, force: true })
+  throw new Error(`Not ready to publish. ${unfinished.join(' ')}`)
+}
+
 const ssrDir = new URL('../dist-ssr/', import.meta.url)
 const page = new URL('../dist/index.html', import.meta.url)
 const { render, site, faqs } = await import(new URL('entry-server.js', ssrDir))

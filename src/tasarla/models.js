@@ -14,12 +14,49 @@ import {
   BufferGeometry, CatmullRomCurve3, CylinderGeometry, ExtrudeGeometry,
   Float32BufferAttribute, LatheGeometry, Path, Shape, TorusGeometry, Vector2, Vector3,
 } from 'three'
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js'
 import { BASE } from './art'
 
 const lathe = (points, segments = 96) =>
   new LatheGeometry(points.map(([x, y]) => new Vector2(x, y)), segments)
 
-export function baseGeometry() {
+// A flat-sided base: a polygon with rounded corners, seen from above with the front
+// at the bottom. The bevel is added by the extrusion, so the outline is drawn smaller.
+function slab(corners, round) {
+  const { height: h, bevel: b } = BASE
+  const points = corners.map(([x, y]) => new Vector2(x, y))
+  const shape = new Shape()
+  points.forEach((corner, i) => {
+    const towards = other => corner.clone().add(other.clone().sub(corner).setLength(round))
+    const from = towards(points.at(i - 1))
+    const to = towards(points[(i + 1) % points.length])
+    if (i) shape.lineTo(from.x, from.y)
+    else shape.moveTo(from.x, from.y)
+    shape.quadraticCurveTo(corner.x, corner.y, to.x, to.y)
+  })
+  shape.closePath()
+  const solid = new ExtrudeGeometry(shape, {
+    depth: h - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 6, curveSegments: 16,
+  }).translate(0, 0, b).rotateX(-Math.PI / 2)
+  return toCreasedNormals(solid, 0.6)
+}
+
+const block = (width, depth) => {
+  const [x, y] = [width / 2 - BASE.bevel, depth / 2 - BASE.bevel]
+  return slab([[-x, -y], [x, -y], [x, y], [-x, y]], 5)
+}
+
+// One flat side in front, for the name; the point is at the back.
+function triangle() {
+  const front = BASE.radius - BASE.bevel
+  const tall = 122 - 3 * BASE.bevel
+  const half = tall / Math.sqrt(3)
+  return slab([[-half, -front], [half, -front], [0, tall - front]], 17)
+}
+
+export const baseBuilders = { daire: roundBase, kare: () => block(96, 96), dikdortgen: () => block(126, 96), ucgen: triangle }
+
+function roundBase() {
   const { radius: r, height: h, bevel: b } = BASE
   const points = [[0, 0], [r - b, 0]]
   for (let i = 0; i <= 6; i++) {
@@ -184,7 +221,14 @@ function meshFrom(distance, min, max, step) {
   const positions = []
   const normals = []
   const e = 0.05
+  const layer = n[0] * n[1]
   for (let k = 0; k < n[2] - 1; k++) for (let j = 0; j < n[1] - 1; j++) for (let i = 0; i < n[0] - 1; i++) {
+    // Most cells are wholly inside or outside; skip those cheaply.
+    const o = id(i, j, k)
+    const inside = field[o] < 0
+    if (inside === field[o + 1] < 0 && inside === field[o + n[0]] < 0 && inside === field[o + n[0] + 1] < 0
+      && inside === field[o + layer] < 0 && inside === field[o + layer + 1] < 0
+      && inside === field[o + layer + n[0]] < 0 && inside === field[o + layer + n[0] + 1] < 0) continue
     const sum = [0, 0, 0]
     let count = 0
     for (let axis = 0; axis < 3; axis++) for (let c = 0; c < 4; c++) {
@@ -259,4 +303,78 @@ function tooth() {
   }
 }
 
-export const builders = { fincan: cup, makas: scissors, dis: tooth }
+// A closed skin around the y axis. radius(angle, t) and height(t), t from 0 to 1.
+function skin(radius, height, steps = 72, sides = 216) {
+  const positions = []
+  const index = []
+  for (let i = 0; i <= steps; i++) for (let j = 0; j < sides; j++) {
+    const a = (j / sides) * Math.PI * 2
+    const r = radius(a, i / steps)
+    positions.push(Math.sin(a) * r, height(i / steps), Math.cos(a) * r)
+    if (i === steps) continue
+    const [q, s] = [i * sides + j, i * sides + (j + 1) % sides]
+    index.push(q, s, q + sides, s, s + sides, q + sides)
+  }
+  const geometry = new BufferGeometry()
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
+  geometry.setIndex(index)
+  geometry.computeVertexNormals()
+  return geometry
+}
+
+function chefHat() {
+  const straight = 25
+  const profile = new CatmullRomCurve3(
+    [[25, 12], [25, 24], [25.4, 36], [30, 45], [37.5, 54], [39, 64], [33, 73], [19, 78.5], [0.1, 80]].map(([x, y]) => new Vector3(x, y, 0)),
+  ).getSpacedPoints(72)
+  const at = t => profile[Math.round(t * 72)]
+  const crown = skin((a, t) => {
+    const { x, y } = at(t)
+    const fold = Math.min(1, Math.max(0, (y - 38) / 16)) * Math.min(1, x / 25)
+    return x * (1 - 0.055 * fold * (1 - Math.cos(a * 10)))
+  }, t => at(t).y)
+  return {
+    parts: [
+      { geometry: crown, role: 'main', carrier: true },
+      { geometry: lathe([[0, 0], [27, 0], [27.6, 0.8], [27.6, 13.2], [27, 14], [24, 14]]), role: 'detail' },
+    ],
+    logo: { y: 25.5, size: 20, depthAt: x => Math.sqrt(straight ** 2 - x * x) },
+  }
+}
+
+function bell() {
+  const [radius, tall, foot] = [31, 45, 9]
+  const dome = [[radius - 3, foot]]
+  for (let i = 0; i <= 64; i++) {
+    const a = (i / 64) * Math.PI / 2
+    dome.push([radius * Math.cos(a), foot + 1 + tall * Math.sin(a)])
+  }
+  return {
+    parts: [
+      { geometry: lathe([[0, 0], [34.4, 0], [35, 0.8], [32.8, foot], [0, foot]]), role: 'detail' },
+      { geometry: lathe(dome, 192), role: 'main', carrier: true },
+      { geometry: new CylinderGeometry(3.4, 3.4, 9, 40).translate(0, foot + tall + 3.5, 0), role: 'main' },
+      { geometry: lathe([[0, 0], [5, 0.4], [8, 3], [8, 5], [5, 8], [0, 8.6]]).translate(0, foot + tall + 6, 0), role: 'main' },
+    ],
+    logo: {
+      y: 25,
+      size: 20,
+      depthAt: (x, y) => Math.sqrt(radius ** 2 * (1 - ((y - foot - 1) / tall) ** 2) - x * x),
+    },
+  }
+}
+
+function logoPlate() {
+  const [radius, thick] = [39, 11]
+  const hexagon = r => Array.from({ length: 6 }, (_, i) => new Vector2(r * Math.cos(i * Math.PI / 3), r * Math.sin(i * Math.PI / 3)))
+  const middle = radius * Math.sin(Math.PI / 3) - 0.5
+  const plate = new ExtrudeGeometry(new Shape(hexagon(radius - 1)), {
+    depth: thick - 2, bevelEnabled: true, bevelSize: 1, bevelThickness: 1, bevelSegments: 4,
+  }).translate(0, middle, 1 - thick / 2)
+  return {
+    parts: [{ geometry: plate, role: 'main', carrier: true }],
+    logo: { y: middle, size: 46, depthAt: () => thick / 2 },
+  }
+}
+
+export const builders = { fincan: cup, makas: scissors, dis: tooth, 'sef-sapkasi': chefHat, zil: bell, logo: logoPlate, kendi: logoPlate }

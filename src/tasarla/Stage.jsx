@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { fontReady } from './art'
 
-export default function Stage({ design, logo, label }) {
+export default function Stage({ design, logo, own, label, picture, view, place }) {
   const box = useRef(null)
   const [scene, setScene] = useState(null)
   const [failed, setFailed] = useState(false)
+  const [inPlace, setInPlace] = useState(false)
 
   useEffect(() => {
     let current = null
@@ -13,6 +14,7 @@ export default function Stage({ design, logo, label }) {
       if (gone) return
       current = createScene(box.current)
       setScene(current)
+      picture.current = current.picture
     }).catch(error => {
       console.error(error)
       setFailed(true)
@@ -20,31 +22,43 @@ export default function Stage({ design, logo, label }) {
     return () => {
       gone = true
       current?.dispose()
+      picture.current = null
       setScene(null)
     }
-  }, [])
+  }, [picture])
 
-  useEffect(() => { scene?.update(design, logo) }, [scene, design, logo])
+  useEffect(() => { scene?.update(design, logo, own) }, [scene, design, logo, own])
+
+  // Up close only the detail matters, so the venue steps back.
+  useEffect(() => { scene?.focus(view) }, [scene, view])
+  const showPlace = inPlace && view === 'whole'
 
   return (
     <>
-      <div className="stage">
+      <div className={showPlace ? 'stage in-place' : 'stage'}>
+        {inPlace && <img key={place.src} className="stage-place" src={place.src} alt="" />}
         <div ref={box} className="stage-view" role="img" aria-label={label} />
         {!scene && (
           <p className="stage-note">
-            {failed ? 'Tarayıcınız 3D görüntüyü açamadı. Seçimlerinizi yine de yapıp teklif isteyebilirsiniz.' : 'Heykel hazırlanıyor…'}
+            {failed ? 'Tarayıcınız 3D görüntüyü açamadı. Seçimlerinizi yine de yapıp sepete ekleyebilirsiniz.' : 'Heykel hazırlanıyor…'}
           </p>
         )}
-      </div>
+        {scene && view === 'whole' && (
+          <button type="button" className="stage-switch" onClick={() => {
+            if (!inPlace) scene.reset()
+            setInPlace(!inPlace)
+          }}>{inPlace ? 'Sade görünüm' : place.label}</button>
+        )}
       {scene && (
         <div className="stage-tools">
           <button type="button" aria-label="Sola çevir" onClick={() => scene.turn(-Math.PI / 4)}>↺</button>
           <button type="button" aria-label="Sağa çevir" onClick={() => scene.turn(Math.PI / 4)}>↻</button>
-          <button type="button" aria-label="Uzaklaş" onClick={() => scene.zoom(1 / 1.3)}>−</button>
-          <button type="button" aria-label="Yakınlaş" onClick={() => scene.zoom(1.3)}>+</button>
-          <button type="button" className="stage-reset" onClick={() => scene.reset()}>Önden gör</button>
+          <button type="button" className="stage-zoom" aria-label="Uzaklaş" onClick={() => scene.zoom(1 / 1.3)}>−</button>
+          <button type="button" className="stage-zoom" aria-label="Yakınlaş" onClick={() => scene.zoom(1.3)}>+</button>
         </div>
       )}
+      {scene && <button type="button" className="stage-reset" onClick={() => scene.reset()}>Önden gör</button>}
+      </div>
     </>
   )
 }

@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="wrap footer-row">
         <div>
           <Logo />
-          <p>İşletmeler için 3D baskı NFC heykeller. Bu site bir tanıtım sayfasıdır; şu anda sipariş alınmamaktadır.</p>
+          <p>İşletmeler için 3D baskı NFC heykeller. Siparişler WhatsApp üzerinden alınır, üretim onayınızla başlar.</p>
         </div>
         <nav aria-label="Alt menü">
           {navLinks.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
