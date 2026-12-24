@@ -32,6 +32,10 @@ export default function Gallery() {
         <ul className="designs">
           {designs.map(item => <Design key={item.name} item={item} />)}
         </ul>
+        <div className="designs-more">
+          <p>Modeli, boyutu, rengi ve yazıyı seçin, heykelinizi 3D görün.</p>
+          <a href="/tasarla/" className="btn btn-primary">Kendi heykelinizi tasarlayın</a>
+        </div>
       </div>
     </section>
   )

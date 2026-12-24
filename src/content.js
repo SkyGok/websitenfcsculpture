@@ -13,6 +13,7 @@ export const navLinks = [
   { label: 'Nasıl çalışır?', href: '#nasil-calisir' },
   { label: 'Karşılaştırma', href: '#karsilastirma' },
   { label: 'Sorular', href: '#sss' },
+  { label: 'Tasarla', href: '/tasarla/' },
 ]
 
 // To show a real product, put the photo in public/urunler/ and add
