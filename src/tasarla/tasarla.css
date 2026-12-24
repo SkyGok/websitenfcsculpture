@@ -1,0 +1,76 @@
+/* The sculpture designer (/tasarla/). Colours and buttons come from index.css. */
+.restart { min-height: 44px; color: var(--muted); font-weight: 500; cursor: pointer; }
+.restart:hover { color: var(--text); }
+
+.designer { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem 3rem; padding-block: 2rem 4rem; }
+.designer h1 { grid-column: 1 / -1; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.designer-stage { position: sticky; top: 96px; align-self: start; }
+.stage { position: relative; height: min(calc(100vh - 290px), 640px); overflow: hidden; border: 1px solid var(--line); border-radius: 1.5rem; background: radial-gradient(circle at 50% 38%, #57516f, #2a2744 58%, var(--card)); }
+.stage-view { position: absolute; inset: 0; cursor: grab; }
+.stage-view:active { cursor: grabbing; }
+.stage-view canvas { display: block; }
+.stage-note { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--text); }
+.stage-tools { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
+.stage-tools button { min-width: 44px; height: 44px; border-radius: 0.7rem; border: 1px solid var(--line); color: var(--text); font-size: 1.2rem; cursor: pointer; }
+.stage-tools button:hover { border-color: var(--accent-soft); }
+.stage-tools .stage-reset { margin-left: auto; padding-inline: 0.9rem; font-size: 0.9rem; font-weight: 600; }
+.opens { margin-top: 0.9rem; text-align: center; color: var(--muted); }
+.opens b { color: var(--text); font-weight: 600; }
+
+.panel section + section { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.panel h2 { margin-bottom: 1rem; font-size: 1.25rem; }
+.panel input[type="radio"] { position: absolute; opacity: 0; }
+
+.models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.model { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0.7rem 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); text-align: center; line-height: 1.35; cursor: pointer; }
+.model:hover { border-color: #494970; }
+.model:has(:checked) { border-color: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-soft); }
+.model .sculpture { width: 84px; }
+.model span { color: var(--muted); font-size: 0.82rem; }
+
+.colors + .colors { margin-top: 0.9rem; }
+.colors legend { font-weight: 600; }
+.colors legend span { margin-left: 0.4rem; color: var(--muted); font-weight: 400; }
+.swatches { display: flex; flex-wrap: wrap; margin-left: -6px; }
+.swatch { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.swatch i { width: 30px; height: 30px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 50%; }
+.swatch :checked + i { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
+:is(.model, .chip, .swatch):has(:focus-visible) { outline: 3px solid var(--accent-soft); outline-offset: 2px; border-radius: 1rem; }
+
+.field { display: block; margin-block: 1.1rem 0.4rem; font-weight: 600; }
+.panel h2 + .field { margin-top: 0; }
+.panel :is(input[type="text"], input[type="url"], input[type="number"]) { width: 100%; min-height: 48px; padding: 0.6rem 0.9rem; border: 1px solid #494970; border-radius: 0.7rem; background: var(--raised); color: var(--text); font-size: 1rem; }
+.panel input::placeholder { color: #8585a5; }
+.panel input[type="number"] { max-width: 7rem; }
+.panel input[type="file"] { width: 100%; color: var(--muted); font-size: 0.95rem; }
+.panel input[type="file"]::file-selector-button { min-height: 44px; margin-right: 0.8rem; padding: 0 1.1rem; border: 1px solid #494970; border-radius: 0.7rem; background: var(--card); color: var(--text); font-weight: 600; cursor: pointer; }
+.hint { min-height: 1.5em; margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; }
+.hint.warn { color: #ffc46b; }
+.logo-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; }
+.logo-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.logo-row button { min-height: 44px; color: var(--accent-soft); font-weight: 600; cursor: pointer; }
+.check { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { position: relative; cursor: pointer; }
+.chip span { display: grid; place-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid #494970; border-radius: 0.7rem; }
+.chip :checked + span { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+.quote .actions { margin-top: 1.25rem; }
+.placeholder { padding: 0.8rem 1rem; border: 1px dashed #ffc46b; border-radius: 0.7rem; color: #ffc46b; font-size: 0.92rem; }
+.quote details { margin-top: 1rem; }
+.quote summary { min-height: 44px; color: var(--muted); cursor: pointer; }
+.quote pre { padding: 1rem; border-radius: 0.7rem; background: var(--card); font: inherit; font-size: 0.92rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.designer-note { grid-column: 1 / -1; color: var(--muted); font-size: 0.88rem; }
+
+@media (max-width: 860px) {
+  .designer { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 1rem; }
+  /* The sculpture stays in view while the choices scroll under it. */
+  .navbar { position: static; }
+  html { scroll-padding-top: calc(clamp(210px, 36vh, 340px) + 76px); }
+  .designer-stage { top: 0; z-index: 10; margin-inline: -1.5rem; padding: 0.6rem 1.5rem; background: var(--bg); }
+  .stage { height: clamp(210px, 36vh, 340px); }
+  .opens { display: none; }
+  .quote .btn { flex: 1 1 100%; }
+}

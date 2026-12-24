@@ -6,4 +6,12 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: '/', // ← use '/' since you'll have a custom domain
   plugins: [react(), tailwindcss()],
+  build: {
+    rolldownOptions: {
+      input: {
+        main: 'index.html',
+        tasarla: 'tasarla/index.html', // the sculpture designer, at /tasarla/
+      },
+    },
+  },
 })
