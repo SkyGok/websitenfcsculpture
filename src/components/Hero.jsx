@@ -11,8 +11,8 @@ export default function Hero() {
             gibi durur, müşterinizi tek dokunuşla yorum sayfanıza götürür.
           </p>
           <div className="actions">
-            <a href="/tasarla/" className="btn btn-primary">Kendi heykelinizi tasarlayın</a>
-            <a href="#tasarimlar" className="btn btn-quiet">Tasarımları incele</a>
+            <a href="#tasarimlar" className="btn btn-primary">Tasarımları incele</a>
+            <a href="/tasarla/" className="btn btn-quiet">Kendi heykelinizi tasarlayın</a>
             <a href="#nasil-calisir" className="btn btn-quiet">Nasıl çalışır?</a>
           </div>
         </div>
