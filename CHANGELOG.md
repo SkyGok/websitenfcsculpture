@@ -5,6 +5,10 @@ En yeni kayıt en üstte. Saatler Türkiye saati (UTC+3).
 
 ## 2026-12-24
 
+### Fotoğraflı kart gerçek müşteri yorumu oldu (Arda)
+- Ne: Kafe sahibinin Arda'ya sözlü söyledikleri, izniyle toparlanıp fotoğraflı karta yazıldı. "Bize ilettiği yorum" diye geçer; 5 yıldız Arda'nın kararı. İsim ve tarih henüz yok. "Örnek" etiketi yalnızca diğer üç kartta.
+- Nerede: `src/content.js` → `reviews`, `toldUs: true`.
+
 ### Yeni sürüm: tasarlayıcı, fiyatlar, sepet, yorumlar (Arda, PR #3)
 - Ne: `/tasarla/` sayfasında 5 adımlı 3D tasarlayıcı, "Kendi tasarımımı istiyorum" seçeneği, "… TL'den başlayan" fiyatlar, tek WhatsApp mesajına dönüşen sepet, "Mekânınızda nasıl durur?" ve yorumlar bölümleri.
 - Siparişler `src/tasarla/options.js` içindeki `WHATSAPP_NUMBER` numarasına gider.

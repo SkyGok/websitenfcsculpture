@@ -1,6 +1,7 @@
-import { productPhoto, reviews } from '../content'
+import { reviews } from '../content'
 
-const newestFirst = [...reviews].sort((a, b) => b.date.localeCompare(a.date))
+// Those without a date come first
+const newestFirst = [...reviews].sort((a, b) => (b.date ?? '9').localeCompare(a.date ?? '9'))
 
 function ago(date) {
   const days = Math.floor((Date.now() - new Date(date)) / 86400000)
@@ -15,7 +16,7 @@ const hasSamples = reviews.some(r => r.sample)
 
 const avatars = ['#7c3aed', '#0f766e', '#b45309', '#be185d', '#1d4ed8']
 
-function Review({ color, review: { name, business, product, stars, date, text, url, photo, sample } }) {
+function Review({ color, review: { name, business, product, stars, date, text, url, photo, sample, toldUs } }) {
   return (
     <li className={photo ? 'review has-photo' : 'review'}>
       <div className="review-who">
@@ -27,20 +28,17 @@ function Review({ color, review: { name, business, product, stars, date, text, u
       </div>
       <p className="review-rating">
         <span className="review-stars" role="img" aria-label={`5 üzerinden ${stars} yıldız`}>{'★'.repeat(stars)}<i>{'★'.repeat(5 - stars)}</i></span>
+        {toldUs && <span>Bize ilettiği yorum</span>}
         {/* The prerendered text may be a few days older than the visitor's */}
-        <time dateTime={date} suppressHydrationWarning>{ago(date)}</time>
+        {date && <time dateTime={date} suppressHydrationWarning>{ago(date)}</time>}
         {sample && <span className="review-sample">Örnek</span>}
       </p>
       <p className="review-product">Aldığı ürün: <b>{product}</b></p>
       <blockquote>{text}</blockquote>
       {url && <a href={url} target="_blank" rel="noreferrer">Yorumu Google’da aç</a>}
-      {photo && <Photo photo={photo} />}
+      {photo && <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />}
     </li>
   )
-}
-
-function Photo({ photo }) {
-  return <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
 }
 
 export default function Reviews() {
@@ -54,13 +52,6 @@ export default function Reviews() {
           {hasSamples && <p>“Örnek” etiketli yorumlar bizim yazdığımız örnek metinlerdir, gerçek müşteri yorumu değildir.</p>}
         </div>
         <ul className="reviews">
-          {!reviews.some(r => r.photo) && (
-            <li className="review product-photo">
-              <h3>{productPhoto.title}</h3>
-              <p>{productPhoto.product}</p>
-              <Photo photo={productPhoto} />
-            </li>
-          )}
           {newestFirst.map((r, i) => <Review key={r.text} review={r} color={avatars[i % avatars.length]} />)}
         </ul>
       </div>
