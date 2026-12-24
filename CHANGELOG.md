@@ -5,6 +5,10 @@ En yeni kayıt en üstte. Saatler Türkiye saati (UTC+3).
 
 ## 2026-12-24
 
+### Mekân görünümü seçim yapınca kapanmıyor
+- Hata: mekân görünümündeyken taban şekli seçilince ya da Yazı ve Bağlantı adımına geçilince sade görünüme dönüyordu, geri dönme düğmesi de kayboluyordu.
+- Artık mekân görünümü ziyaretçi kapatana kadar açık kalıyor, düğme her adımda duruyor.
+
 ### Mekân görünümü ve düğmeler
 - Tasarım sayfasındaki mekân görünümü: altı arka plan net, heykel tezgâhın üstünde gölgesi ve ortamın ışığıyla duruyor, en gerçekçi açıyla açılıyor, sonra döndürülebiliyor.
 - Altı arka planın dolgu izleri temizlendi, küçük boyda da kırılma görünmüyor.

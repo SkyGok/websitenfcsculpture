@@ -504,7 +504,7 @@ export function createScene(container) {
       turn = 0
       arrive()
       place(front())
-      if (calm.matches || !container.clientWidth) return
+      if (venue || calm.matches || !container.clientWidth) return
       glide = { from, to: { target: controls.target.clone(), position: camera.position.clone() }, start: performance.now() }
       controls.target.copy(from.target)
       camera.position.copy(from.position)
