@@ -1,8 +1,7 @@
 export default function Logo({ href = '#' }) {
   return (
     <a href={href} className="logo">
-      <img src="/favicon.svg" alt="" width="34" height="34" />
-      <span>NFC <b>Sculpture</b></span>
+      <img src="/logo.svg" alt="NFC Sculpture" width="198" height="36" />
     </a>
   )
 }
