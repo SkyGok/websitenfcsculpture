@@ -21,8 +21,8 @@ export const colorOf = id => palette.find(c => c.id === id)
 
 // How the name and the logo stand on the surface.
 export const reliefs = [
-  { id: 'kabartma', name: 'Kabartma', hint: 'yüzeyden çıkıntılı' },
   { id: 'oyma', name: 'Oyma', hint: 'yüzeye girintili' },
+  { id: 'kabartma', name: 'Kabartma', hint: 'yüzeyden çıkıntılı' },
 ]
 
 // Sizes go by the total height, in cm; the base follows from the model. Each is
@@ -72,8 +72,8 @@ export const initialDesign = {
   base: 'antrasit',
   text: 'beyaz',
   name: 'İşletme Adı',
-  nameRelief: 'kabartma',
-  logoRelief: 'kabartma',
+  nameRelief: 'oyma',
+  logoRelief: 'oyma',
   size: 'orta',
   customSize: 18,
   target: 'google',

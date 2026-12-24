@@ -8,7 +8,7 @@ import {
 } from './options'
 import Stage from './Stage'
 
-const SAVED = 'nfc-tasarim-1'
+const SAVED = 'nfc-tasarim-2'
 const SMALLEST_LETTER = 4 // mm; an estimate, confirm it with a test print
 const LARGEST_FILE = 10 * 1024 * 1024
 
