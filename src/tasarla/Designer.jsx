@@ -5,6 +5,7 @@ import Cart from '../components/Cart'
 import Logo from '../components/Logo'
 import RollingPrice from '../components/RollingPrice'
 import Sculpture, { SculptureDefs } from '../components/Sculpture'
+import { canUpload, uploadFile } from '../upload'
 import { capHeight, loadLogo } from './art'
 import {
   baseOf, bases, colorOf, CUSTOM_SIZE, forCart, initialDesign, liraFrom, longestOf, measures, models, NAME_MAX, ONE_PIECE_MAX, palette,
@@ -101,7 +102,7 @@ function Relief({ label, value, onChange }) {
 export default function Designer() {
   const [design, setDesign] = useState(startDesign)
   const [logo, setLogo] = useState({ image: null, name: '', oneColor: true })
-  const [ownFile, setOwnFile] = useState(null) // { name, geometry }
+  const [ownFile, setOwnFile] = useState(null) // { file, name, geometry }
   const [rights, setRights] = useState(false)
   const [missing, setMissing] = useState('')
   const [logoError, setLogoError] = useState('')
@@ -157,7 +158,7 @@ export default function Designer() {
       setView('whole')
       setLogo(l => {
         if (l.image) URL.revokeObjectURL(l.image.src)
-        return { ...l, image, name: file.name }
+        return { ...l, image, file, name: file.name }
       })
     } catch {
       setLogoError('Bu dosya açılamadı. PNG, JPG veya SVG deneyin.')
@@ -166,7 +167,7 @@ export default function Designer() {
 
   function removeLogo() {
     URL.revokeObjectURL(logo.image.src)
-    setLogo({ ...logo, image: null, name: '' })
+    setLogo({ ...logo, image: null, file: null, name: '' })
     fileInput.current.focus()
   }
 
@@ -194,7 +195,9 @@ export default function Designer() {
   function putInCart() {
     let image = null
     try { image = picture.current?.() } catch (error) { console.error(error) }
-    addToCart({ design: forCart(design), logoName: logo.image && !model.own ? logo.name : '', fileName: model.own && ownFile ? ownFile.name : '', picture: image })
+    const [file, kind] = model.own ? [ownFile, 'model'] : [logo.image && logo, 'logo']
+    const fileCode = file ? uploadFile(file.file, kind) : ''
+    addToCart({ design: forCart(design), logoName: kind === 'logo' && file ? file.name : '', fileName: kind === 'model' && file ? file.name : '', fileCode, picture: image })
   }
 
   return (
@@ -337,7 +340,11 @@ export default function Designer() {
                 Tek renk göster ({model.detail.toLocaleLowerCase('tr')} rengi)
               </label>
             )}
-            <p className="hint">Dosya bir yere yüklenmez. Sipariş verirken WhatsApp sohbetinden gönderirsiniz.</p>
+            <p className="hint">
+              {canUpload
+                ? <>Sepete eklediğinizde logonuz bize gönderilir. <a href="/gizlilik/" target="_blank">Dosyanızı nasıl kullanıyoruz?</a></>
+                : 'Dosya bir yere yüklenmez. Sipariş verirken WhatsApp sohbetinden gönderirsiniz.'}
+            </p>
             </>)}
           </div>
 
@@ -367,7 +374,7 @@ export default function Designer() {
             setRights(false)
             if (logo.image) {
               URL.revokeObjectURL(logo.image.src)
-              setLogo({ image: null, name: '', oneColor: true })
+              setLogo({ image: null, file: null, name: '', oneColor: true })
             }
             goTo(MODEL)
           }}>

@@ -203,6 +203,11 @@ h3 { font-size: 1.2rem; font-weight: 700; }
 .cart-line b, .cart-total b { text-align: right; line-height: 1.25; }
 :is(.cart-line, .cart-total) small { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 400; }
 .cart-files { padding: 0.8rem 1rem; border-radius: 0.7rem; background: var(--card); font-size: 0.92rem; overflow-wrap: anywhere; }
+.cart-files progress { display: block; width: 100%; height: 8px; margin-block: 0.6rem; accent-color: var(--accent); }
+.cart-retry, .cart-skip { min-height: 44px; color: var(--accent-soft); font-weight: 600; cursor: pointer; }
+.cart-retry { display: block; }
+.cart-skip { display: grid; place-items: center; }
+.cart .btn:disabled { opacity: 0.55; cursor: default; }
 .cart-note { color: var(--muted); font-size: 0.88rem; }
 
 /* Steps */

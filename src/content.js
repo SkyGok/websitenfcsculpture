@@ -2,6 +2,7 @@
 // structured data that scripts/prerender.mjs adds for search engines.
 
 import { liraFrom, sizes } from './tasarla/options.js'
+import { UPLOAD_URL } from './upload-config.js'
 
 export const site = {
   name: 'NFC Sculpture',
@@ -105,11 +106,11 @@ export const faqs = [
   },
   {
     q: 'Nasıl sipariş veririm?',
-    a: 'Bir tasarım seçin, renklerini, yazısını ve boyunu belirleyip sepete ekleyin. Sepetiniz hazır bir WhatsApp mesajına dönüşür. Logonuz varsa aynı sohbetten gönderirsiniz. Onayınız olmadan üretime başlanmaz.',
+    a: `Bir tasarım seçin, renklerini, yazısını ve boyunu belirleyip sepete ekleyin. Sepetiniz hazır bir WhatsApp mesajına dönüşür. Logonuz varsa ${UPLOAD_URL ? 'tasarlarken eklersiniz, siteden bize ulaşır' : 'aynı sohbetten gönderirsiniz'}. Onayınız olmadan üretime başlanmaz.`,
   },
   {
     q: 'Kendi tasarımımı yaptırabilir miyim?',
-    a: 'Evet. Tasarlayıcıda “Kendi tasarımımı istiyorum” seçeneğini açın, istediğinizi anlatın veya 3D dosyanızı seçin. Dosyayı WhatsApp sohbetinden gönderirsiniz, biz de basılabilirliğine bakıp size teklif veririz.',
+    a: `Evet. Tasarlayıcıda “Kendi tasarımımı istiyorum” seçeneğini açın, istediğinizi anlatın veya 3D dosyanızı seçin. ${UPLOAD_URL ? 'Dosyanız siteden bize ulaşır' : 'Dosyayı WhatsApp sohbetinden gönderirsiniz'}, biz de basılabilirliğine bakıp size teklif veririz.`,
   },
   {
     q: 'NFC heykel nedir?',

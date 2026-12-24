@@ -142,10 +142,12 @@ export const forCart = design => ({
   ownText: modelOf(design).own ? design.ownText.trim() : '',
 })
 
-export function orderMessage(cart) {
+// sent(code): whether that file already reached us from the site.
+export function orderMessage(cart, sent = () => false) {
   const color = id => colorOf(id).name.toLocaleLowerCase('tr')
   const relief = id => reliefs.find(r => r.id === id).name.toLocaleLowerCase('tr')
-  const lines = cart.map(({ design, logoName, fileName, count }, i) => {
+  const lines = cart.map(({ design, logoName, fileName, fileCode, count }, i) => {
+    const onSite = sent(fileCode) && `siteden gönderdim, kodu ${fileCode}`
     const model = modelOf(design)
     const price = priceOf(design)
     const { main, detail } = design.colors
@@ -153,13 +155,13 @@ export function orderMessage(cart) {
       `${i + 1}) ${count} adet ${model.name}, ${sizeName(design)} boy (${measures(design)})`,
       ...(model.own ? [
         `Anlatım: ${design.ownText || 'dosyadaki gibi'}`,
-        `3D dosya: ${fileName ? `${fileName}, bu sohbetten gönderiyorum` : 'yok'}`,
+        `3D dosya: ${fileName ? `${fileName}, ${onSite || 'bu sohbetten gönderiyorum'}` : 'yok'}`,
         'Bu tasarımı kullanma hakkım var.',
       ] : []),
       `Taban: ${baseOf(design).name.toLocaleLowerCase('tr')}`,
       `Renkler: ${model.main} ${color(main)}, ${model.own ? '' : `${model.detail.toLocaleLowerCase('tr')} ${color(detail)}, `}taban ${color(design.base)}${design.name || design.nameLater ? `, yazı ${color(design.text)}` : ''}`,
       `Yazı: ${design.name || design.nameLater ? `${design.name || 'sonra bildireceğim'} (${relief(design.nameRelief)})` : 'yok'}`,
-      !model.own && `Logo: ${logoName ? `${logoName} (${relief(design.logoRelief)}), dosyayı bu sohbetten gönderiyorum` : model.sample ? 'sonra göndereceğim' : 'yok'}`,
+      !model.own && `Logo: ${logoName ? `${logoName} (${relief(design.logoRelief)}), ${onSite || 'dosyayı bu sohbetten gönderiyorum'}` : model.sample ? 'sonra göndereceğim' : 'yok'}`,
       `Dokununca: ${targets.find(t => t.id === design.target).name}${design.link ? ` (${design.link})` : ''}`,
       `Fiyat: ${price ? `${liraFrom(price * count)} başlayan` : 'teklif istiyorum'}`,
     ].filter(Boolean).join('\n')

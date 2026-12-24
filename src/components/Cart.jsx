@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { cartTotal, setCount, useCart } from '../cart'
 import { baseOf, colorOf, liraFrom, measures, modelOf, orderMessage, priceOf, sizeName, whatsappUrl } from '../tasarla/options'
+import { canRetry, retryUpload, useUploads } from '../upload'
 import RollingPrice from './RollingPrice'
 import Sculpture from './Sculpture'
 
@@ -43,8 +44,16 @@ export default function Cart({ dialog, added }) {
   const count = cart.reduce((sum, i) => sum + i.count, 0)
   const custom = cart.some(i => !priceOf(i.design))
   const total = cartTotal(cart)
-  const files = [...new Set(cart.flatMap(i => [i.fileName, i.logoName]).filter(Boolean))]
-  const message = orderMessage(cart)
+  const uploads = useUploads()
+  const stateOf = code => uploads[code]?.state
+  const files = [...new Map(cart.map(i => [i.fileCode || i.fileName || i.logoName, { code: i.fileCode, name: i.fileName || i.logoName }])).values()].filter(f => f.name)
+  const sending = files.filter(f => stateOf(f.code) === 'sending')
+  const sent = files.filter(f => stateOf(f.code) === 'sent')
+  const byHand = files.filter(f => !['sending', 'sent'].includes(stateOf(f.code)))
+  const failed = byHand.some(f => stateOf(f.code) === 'failed')
+  const retry = byHand.filter(f => stateOf(f.code) === 'failed' && canRetry(f.code))
+  const names = list => list.map(f => f.name).join(', ')
+  const message = orderMessage(cart, code => stateOf(code) === 'sent')
 
   async function copy() {
     try {
@@ -84,10 +93,29 @@ export default function Cart({ dialog, added }) {
                   Net fiyatı tasarımınıza göre WhatsApp’tan iletiriz. Siz onaylamadan üretime başlamayız.
                   {custom && ' Özel boylar ve kendi tasarımınız için ayrıca teklif veririz.'}
                 </p>
-                {files.length > 0 && (
-                  <p className="cart-files"><b>Dosyanızı eklemeyi unutmayın.</b> WhatsApp açılınca mesajla birlikte şunu gönderin: {files.join(', ')}</p>
+                <div role="status">
+                  {sent.length > 0 && <p className="cart-files"><b>Dosyanız bize ulaştı.</b> {names(sent)}</p>}
+                </div>
+                {sending.map(f => (
+                  <div key={f.code} className="cart-files">
+                    <b>Dosyanız gönderiliyor.</b> {f.name}
+                    <progress value={uploads[f.code].progress} aria-label={`${f.name} gönderiliyor`} />
+                    Bitene kadar bu sayfayı açık tutun.
+                  </div>
+                ))}
+                {byHand.length > 0 && (
+                  <div className="cart-files" role="alert">
+                    <b>{failed ? 'Dosyanız siteden gönderilemedi.' : 'Dosyanızı eklemeyi unutmayın.'}</b> WhatsApp açılınca mesajla birlikte şunu gönderin: {names(byHand)}
+                    {retry.length > 0 && <button type="button" className="cart-retry" onClick={() => retry.forEach(f => retryUpload(f.code))}>Siteden yeniden dene</button>}
+                  </div>
                 )}
-                <a className="btn btn-primary" href={whatsappUrl(message)} target="_blank" rel="noreferrer">Siparişi WhatsApp’tan gönder</a>
+                {/* On a phone, opening WhatsApp puts this page to sleep, so the file goes first. */}
+                {sending.length > 0
+                  ? <button type="button" className="btn btn-primary" disabled>Dosya gidince sipariş açılır</button>
+                  : <a className="btn btn-primary" href={whatsappUrl(message)} target="_blank" rel="noreferrer">Siparişi WhatsApp’tan gönder</a>}
+                {sending.length > 0 && (
+                  <a className="cart-skip" href={whatsappUrl(message)} target="_blank" rel="noreferrer">Beklemeyin, dosyayı WhatsApp’tan ekleyin</a>
+                )}
                 <button type="button" className="btn btn-quiet" onClick={copy}>Sipariş metnini kopyala</button>
                 <p className="cart-note" role="status">{copied}</p>
               </div>
