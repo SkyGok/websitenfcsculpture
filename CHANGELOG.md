@@ -3,6 +3,14 @@
 Siteyle ilgili her değişiklik buraya yazılır: tarih, kim, ne, neden, nerede (commit/PR).
 En yeni kayıt en üstte. Saatler Türkiye saati (UTC+3).
 
+## 2026-12-25
+
+### Yeni logo
+- "Mor, kısalan" logosu: ismi taşıyan plaka, yüz profili ve küçülen yankı çizgileri. Üst menüde, alt bilgide, tarayıcı sekmesinde, telefon ana ekran simgesinde ve bağlantı paylaşım görselinde.
+- Sekme simgesi ve telefon simgesi logonun yuvarlak hali (Arda). Sekmede tek yankı çizgisi var, ince çizgiler o boyda karışıyor.
+- Logonun son dosyaları (SVG ve PNG) `logo/` klasöründe.
+- Nerede: `public/logo.svg`, `public/favicon.svg`, `public/apple-touch-icon.png`, `public/og.png`, `src/components/Logo.jsx`.
+
 ## 2026-12-24
 
 ### Mekân görünümü seçim yapınca kapanmıyor

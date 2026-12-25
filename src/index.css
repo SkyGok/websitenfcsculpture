@@ -46,8 +46,7 @@ h3 { font-size: 1.2rem; font-weight: 700; }
 /* Header */
 .navbar { position: sticky; top: 0; z-index: 100; background: rgba(7, 7, 15, 0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .navbar-row { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
-.logo { display: inline-flex; align-items: center; gap: 0.65rem; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
-.logo b { color: var(--accent-soft); font-weight: inherit; }
+.logo { display: inline-flex; align-items: center; min-height: 44px; }
 .menu { display: flex; gap: 2rem; }
 /* The cart button comes after the menu on wide screens */
 @media (min-width: 961px) { .navbar .menu { margin-left: auto; margin-right: 1.5rem; } .navbar .cart-button { order: 1; } }
@@ -251,7 +250,6 @@ h3 { font-size: 1.2rem; font-weight: 700; }
 .footer { padding-block: 3rem 2rem; color: var(--muted); }
 .footer-row { display: flex; justify-content: space-between; gap: 2rem; }
 .footer-row p { max-width: 27rem; margin-top: 0.9rem; }
-.footer .logo { color: var(--text); }
 .footer nav { display: grid; align-content: start; gap: 0.6rem; }
 .footer-note { margin-top: 2.5rem; font-size: 0.85rem; }
 
@@ -283,8 +281,9 @@ h3 { font-size: 1.2rem; font-weight: 700; }
 }
 
 @media (max-width: 520px) {
-  .navbar .logo { gap: 0.45rem; font-size: 1rem; }
-  .navbar .logo img { width: 28px; height: 28px; }
+  /* The logo gives way before the buttons wrap */
+  .navbar .logo { flex: 1 1 96px; max-width: 143px; margin-right: 0.6rem; }
+  .navbar .logo img { width: 100%; height: auto; }
   .navbar .cart-button, .menu-btn { padding-inline: 0.65rem; }
   .navbar .cart-button { position: relative; margin-right: 0.6rem; }
   .design-buy .btn, .designs-more .btn { flex: 1 0 100%; }
